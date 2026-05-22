@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/1_Scenes/LoadingScene.unity
+    guid: 2b305b9f12251cb409136a285200bcf9
+  - enabled: 1
+    path: Assets/1_Scenes/EscapeDogFight.unity
+    guid: 7099f813721b8b242aace4f12104462d
+  - enabled: 1
+    path: Assets/1_Scenes/SurfaceDogFight.unity
+    guid: 66f72e45850053a4b9118f5e6d1ec6f1
+  - enabled: 1
+    path: Assets/1_Scenes/TrenchScene.unity
+    guid: 4222cc2d215d42a429925e071b933074
+  - enabled: 1
+    path: Assets/1_Scenes/GameOverScreens.unity
+    guid: 08102e1ec91623e48bb1cde8a7a30c0d
+  - enabled: 1
+    path: Assets/1_Scenes/PlayVideo.unity
+    guid: 391e8da5aa1dcf04ea1308b2e4dc33fc
