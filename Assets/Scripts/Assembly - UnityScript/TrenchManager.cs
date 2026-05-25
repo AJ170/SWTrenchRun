@@ -402,28 +402,28 @@ public class TrenchManager : MonoBehaviour
 				Vector3 position3 = xwingTransform.position;
 				if (position3.y > median && !lowerIsMore)
 				{
-					sm.updateObstaclesScore(fullScore: true, obstacle.doubleScore);
+					sm.updateObstaclesScore(true, obstacle.doubleScore);
 					UnityRuntimeServices.Update(enumerator, obstacle);
 					continue;
 				}
 				Vector3 position4 = xwingTransform.position;
 				if (position4.y < median && lowerIsMore)
 				{
-					sm.updateObstaclesScore(fullScore: true, obstacle.doubleScore);
+					sm.updateObstaclesScore(true, obstacle.doubleScore);
 					UnityRuntimeServices.Update(enumerator, obstacle);
 					continue;
 				}
 				Vector3 position5 = xwingTransform.position;
 				if (position5.y > median && lowerIsMore)
 				{
-					sm.updateObstaclesScore(fullScore: false, obstacle.doubleScore);
+					sm.updateObstaclesScore(false, obstacle.doubleScore);
 					UnityRuntimeServices.Update(enumerator, obstacle);
 					continue;
 				}
 				Vector3 position6 = xwingTransform.position;
 				if (position6.y < median && !lowerIsMore)
 				{
-					sm.updateObstaclesScore(fullScore: false, obstacle.doubleScore);
+					sm.updateObstaclesScore(false, obstacle.doubleScore);
 					UnityRuntimeServices.Update(enumerator, obstacle);
 				}
 			}
@@ -454,28 +454,28 @@ public class TrenchManager : MonoBehaviour
 				Vector3 position9 = xwingTransform.position;
 				if (position9.y > median && !lowerIsMore)
 				{
-					sm.updateObstaclesScore(fullScore: true, obstacle2.doubleScore);
+					sm.updateObstaclesScore(true, obstacle2.doubleScore);
 					UnityRuntimeServices.Update(enumerator2, obstacle2);
 					continue;
 				}
 				Vector3 position10 = xwingTransform.position;
 				if (position10.y < median && lowerIsMore)
 				{
-					sm.updateObstaclesScore(fullScore: true, obstacle2.doubleScore);
+					sm.updateObstaclesScore(true, obstacle2.doubleScore);
 					UnityRuntimeServices.Update(enumerator2, obstacle2);
 					continue;
 				}
 				Vector3 position11 = xwingTransform.position;
 				if (position11.y > median && lowerIsMore)
 				{
-					sm.updateObstaclesScore(fullScore: false, obstacle2.doubleScore);
+					sm.updateObstaclesScore(false, obstacle2.doubleScore);
 					UnityRuntimeServices.Update(enumerator2, obstacle2);
 					continue;
 				}
 				Vector3 position12 = xwingTransform.position;
 				if (position12.y < median && !lowerIsMore)
 				{
-					sm.updateObstaclesScore(fullScore: false, obstacle2.doubleScore);
+					sm.updateObstaclesScore(false, obstacle2.doubleScore);
 					UnityRuntimeServices.Update(enumerator2, obstacle2);
 				}
 			}

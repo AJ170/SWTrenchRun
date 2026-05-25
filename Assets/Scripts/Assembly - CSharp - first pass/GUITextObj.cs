@@ -14,9 +14,15 @@ public class GUITextObj : MonoBehaviour
 
 	private bool pActive;
 
-	public GameObject GameObj => pObj;
+	public GameObject GameObj
+	{
+		get { return pObj; }
+	}
 
-	public GUIText TextObj => pText;
+	public GUIText TextObj
+	{
+		get { return pText; }
+	}
 
 	public bool GUIActive
 	{

@@ -14,9 +14,15 @@ public class GUITextureObj : MonoBehaviour
 
 	private bool pActive;
 
-	public GameObject GameObj => pObj;
+	public GameObject GameObj
+	{
+		get { return pObj; }
+	}
 
-	public GUITexture TextureObj => pTexture;
+	public GUITexture TextureObj
+	{
+		get { return pTexture; }
+	}
 
 	public bool GUIActive
 	{

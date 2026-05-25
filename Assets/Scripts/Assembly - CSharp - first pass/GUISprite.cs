@@ -141,9 +141,15 @@ public class GUISprite
 		}
 	}
 
-	public float width => m_width;
+	public float width
+	{
+		get { return m_width; }
+	}
 
-	public float height => m_height;
+	public float height
+	{
+		get { return m_height; }
+	}
 
 	public bool hidden
 	{

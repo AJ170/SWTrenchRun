@@ -1116,9 +1116,7 @@ public class XWingFlightControls : MonoBehaviour
 		}
 		velocity.x = euler.y * -1f;
 		velocity.y = euler.x;
-		ref Vector3 reference = ref velocity;
-		Quaternion localRotation5 = thisTransform.localRotation;
-		reference.z = localRotation5.z;
+		velocity.z = thisTransform.localRotation.z;
 	}
 
 	public void updateVelocity()
@@ -1168,15 +1166,7 @@ public class XWingFlightControls : MonoBehaviour
 				tay = accelerator.y * lerpSensitivity;
 				xMove = tax * freeFlight_sensitivity;
 				yMove = tay * (freeFlight_sensitivity * -1f);
-				ref Vector3 reference = ref trans;
-				Vector3 localEulerAngles = cameraTransform.localEulerAngles;
-				reference.x = localEulerAngles.x;
-				ref Vector3 reference2 = ref trans;
-				Vector3 localEulerAngles2 = cameraTransform.localEulerAngles;
-				reference2.y = localEulerAngles2.y;
-				ref Vector3 reference3 = ref trans;
-				Vector3 localEulerAngles3 = cameraTransform.localEulerAngles;
-				reference3.z = localEulerAngles3.z;
+				trans = cameraTransform.localEulerAngles;
 				if (lastCannon == 0)
 				{
 					trans.x = Mathf.Lerp(trans.x, trans.x + xMove, dTime * (turretSensitivity * 0.35f));

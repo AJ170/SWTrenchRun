@@ -99,7 +99,7 @@ public class GUIQuadMgr : MonoBehaviour
 		base.gameObject.AddComponent(typeof(MeshRenderer));
 		meshFilter = (MeshFilter)GetComponent(typeof(MeshFilter));
 		meshRenderer = (MeshRenderer)GetComponent(typeof(MeshRenderer));
-		meshRenderer.renderer.material = material;
+		meshRenderer.material = material;
 		mesh = meshFilter.mesh;
 		EnlargeArrays(allocBlockSize);
 		base.transform.position = Vector3.zero;
@@ -416,17 +416,9 @@ public class GUIQuadMgr : MonoBehaviour
 
 	public void UpdateUV(GUISprite sprite)
 	{
-		ref Vector2 reference = ref UVs[sprite.uv1];
-		Vector2 lowerLeftUV = sprite.lowerLeftUV;
-		Vector2 up = Vector2.up;
-		Vector2 uvDimensions = sprite.uvDimensions;
-		reference = lowerLeftUV + up * uvDimensions.y;
+		UVs[sprite.uv1] = sprite.lowerLeftUV + Vector2.up * sprite.uvDimensions.y;
 		UVs[sprite.uv2] = sprite.lowerLeftUV;
-		ref Vector2 reference2 = ref UVs[sprite.uv3];
-		Vector2 lowerLeftUV2 = sprite.lowerLeftUV;
-		Vector2 right = Vector2.right;
-		Vector2 uvDimensions2 = sprite.uvDimensions;
-		reference2 = lowerLeftUV2 + right * uvDimensions2.x;
+		UVs[sprite.uv3] = sprite.lowerLeftUV + Vector2.right * sprite.uvDimensions.x;
 		UVs[sprite.uv4] = sprite.lowerLeftUV + sprite.uvDimensions;
 		uvsChanged = true;
 	}
@@ -516,49 +508,49 @@ public class GUIQuadMgr : MonoBehaviour
 		}
 		int num = 0;
 		Camera camera = (Camera)GameObject.Find("GUI Camera L1").GetComponent(typeof(Camera));
-		if (iPhoneInput.touchCount <= 0)
+		if (Input.touchCount <= 0)
 		{
 			return;
 		}
 		num = 1 << base.gameObject.layer;
-		iPhoneTouch[] touches = iPhoneInput.touches;
+		Touch[] touches = Input.touches;
 		int num2 = touches.Length;
 		for (int i = 0; i < num2; i++)
 		{
-			iPhoneTouch iPhoneTouch = touches[i];
-			Ray ray = camera.ScreenPointToRay(iPhoneTouch.position);
+			Touch touch = touches[i];
+			Ray ray = camera.ScreenPointToRay(touch.position);
 			RaycastHit hitInfo;
-			switch (iPhoneTouch.phase)
+			switch (touch.phase)
 			{
-			case iPhoneTouchPhase.Began:
+			case TouchPhase.Began:
 				if (Physics.Raycast(ray, out hitInfo, 100f, num))
 				{
 					GUIQuadObj gUIQuadObj = (GUIQuadObj)hitInfo.collider.gameObject.GetComponent(typeof(GUIQuadObj));
 					if (gUIQuadObj != null && gUIQuadObj.QuadManager == this)
 					{
-						hitInfo.collider.gameObject.SendMessage("onGUIDown", iPhoneTouch, SendMessageOptions.DontRequireReceiver);
+						hitInfo.collider.gameObject.SendMessage("onGUIDown", touch, SendMessageOptions.DontRequireReceiver);
 					}
 					return;
 				}
 				break;
-			case iPhoneTouchPhase.Moved:
+			case TouchPhase.Moved:
 				if (Physics.Raycast(ray, out hitInfo, 100f, num))
 				{
 					GUIQuadObj gUIQuadObj = (GUIQuadObj)hitInfo.collider.gameObject.GetComponent(typeof(GUIQuadObj));
 					if (gUIQuadObj != null && gUIQuadObj.QuadManager == this)
 					{
-						hitInfo.collider.gameObject.SendMessage("onGUIMoved", iPhoneTouch, SendMessageOptions.DontRequireReceiver);
+						hitInfo.collider.gameObject.SendMessage("onGUIMoved", touch, SendMessageOptions.DontRequireReceiver);
 					}
 					return;
 				}
 				break;
-			case iPhoneTouchPhase.Ended:
+			case TouchPhase.Ended:
 				if (Physics.Raycast(ray, out hitInfo, 100f, num))
 				{
 					GUIQuadObj gUIQuadObj = (GUIQuadObj)hitInfo.collider.gameObject.GetComponent(typeof(GUIQuadObj));
 					if (gUIQuadObj != null && gUIQuadObj.QuadManager == this)
 					{
-						hitInfo.collider.gameObject.SendMessage("onGUIUp", iPhoneTouch, SendMessageOptions.DontRequireReceiver);
+						hitInfo.collider.gameObject.SendMessage("onGUIUp", touch, SendMessageOptions.DontRequireReceiver);
 					}
 					return;
 				}

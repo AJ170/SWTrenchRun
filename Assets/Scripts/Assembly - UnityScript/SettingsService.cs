@@ -240,7 +240,7 @@ public class SettingsService
 
 	public void setValues(bool didQuit)
 	{
-		updateLevelAndScore(isSubLevelUpdate: false, didQuit);
+		updateLevelAndScore(false, didQuit);
 		int value = GameEngine.didWin ? 1 : 0;
 		PlayerPrefs.SetInt("didWin", value);
 		doCleanup();

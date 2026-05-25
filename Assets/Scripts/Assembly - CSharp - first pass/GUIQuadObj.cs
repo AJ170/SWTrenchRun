@@ -61,9 +61,15 @@ public class GUIQuadObj : MonoBehaviour
 
 	private float mFlipRotation;
 
-	public GUIQuadMgr QuadManager => pGUIQuadMgr;
+	public GUIQuadMgr QuadManager
+	{
+		get { return pGUIQuadMgr; }
+	}
 
-	public GUISprite QuadSprite => mpGUISprite;
+	public GUISprite QuadSprite
+	{
+		get { return mpGUISprite; }
+	}
 
 	public Color Tint
 	{
