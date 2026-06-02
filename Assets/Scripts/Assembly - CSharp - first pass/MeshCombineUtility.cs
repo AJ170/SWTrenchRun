@@ -13,9 +13,9 @@ public class MeshCombineUtility
 
 	public static Mesh Combine(MeshInstance[] combines, bool generateStrips)
 	{
+		// Triangle strips are not supported in Unity 5+; always use triangle lists.
 		int num = 0;
 		int num2 = 0;
-		int num3 = 0;
 		int num4 = combines.Length;
 		for (int i = 0; i < num4; i++)
 		{
@@ -25,25 +25,7 @@ public class MeshCombineUtility
 				continue;
 			}
 			num += meshInstance.mesh.vertexCount;
-			if (!generateStrips)
-			{
-				continue;
-			}
-			int num5 = meshInstance.mesh.GetTriangleStrip(meshInstance.subMeshIndex).Length;
-			if (num5 != 0)
-			{
-				if (num3 != 0)
-				{
-					num3 = (((num3 & 1) != 1) ? (num3 + 2) : (num3 + 3));
-				}
-				num3 += num5;
-			}
-			else
-			{
-				generateStrips = false;
-			}
 		}
-		if (!generateStrips)
 		{
 			int num6 = combines.Length;
 			for (int j = 0; j < num6; j++)
@@ -62,7 +44,6 @@ public class MeshCombineUtility
 		Vector2[] array5 = new Vector2[num];
 		Color[] array6 = new Color[num];
 		int[] array7 = new int[num2];
-		int[] array8 = new int[num3];
 		int offset = 0;
 		int num7 = combines.Length;
 		for (int k = 0; k < num7; k++)
@@ -114,7 +95,7 @@ public class MeshCombineUtility
 			MeshInstance meshInstance7 = combines[num12];
 			if ((bool)meshInstance7.mesh)
 			{
-				Copy(meshInstance7.mesh.vertexCount, meshInstance7.mesh.uv1, array5, ref offset);
+				Copy(meshInstance7.mesh.vertexCount, meshInstance7.mesh.uv2, array5, ref offset);
 			}
 		}
 		offset = 0;
@@ -128,7 +109,6 @@ public class MeshCombineUtility
 			}
 		}
 		int num15 = 0;
-		int num16 = 0;
 		int num17 = 0;
 		int num18 = combines.Length;
 		for (int num19 = 0; num19 < num18; num19++)
@@ -138,40 +118,12 @@ public class MeshCombineUtility
 			{
 				continue;
 			}
-			if (generateStrips)
+			int[] triangles = meshInstance9.mesh.GetTriangles(meshInstance9.subMeshIndex);
+			for (int num21 = 0; num21 < triangles.Length; num21++)
 			{
-				int[] triangleStrip = meshInstance9.mesh.GetTriangleStrip(meshInstance9.subMeshIndex);
-				if (num16 != 0)
-				{
-					if ((num16 & 1) == 1)
-					{
-						array8[num16 + 0] = array8[num16 - 1];
-						array8[num16 + 1] = triangleStrip[0] + num17;
-						array8[num16 + 2] = triangleStrip[0] + num17;
-						num16 += 3;
-					}
-					else
-					{
-						array8[num16 + 0] = array8[num16 - 1];
-						array8[num16 + 1] = triangleStrip[0] + num17;
-						num16 += 2;
-					}
-				}
-				for (int num20 = 0; num20 < triangleStrip.Length; num20++)
-				{
-					array8[num20 + num16] = triangleStrip[num20] + num17;
-				}
-				num16 += triangleStrip.Length;
+				array7[num21 + num15] = triangles[num21] + num17;
 			}
-			else
-			{
-				int[] triangles = meshInstance9.mesh.GetTriangles(meshInstance9.subMeshIndex);
-				for (int num21 = 0; num21 < triangles.Length; num21++)
-				{
-					array7[num21 + num15] = triangles[num21] + num17;
-				}
-				num15 += triangles.Length;
-			}
+			num15 += triangles.Length;
 			num17 += meshInstance9.mesh.vertexCount;
 		}
 		Mesh mesh = new Mesh();
@@ -180,16 +132,9 @@ public class MeshCombineUtility
 		mesh.normals = array2;
 		mesh.colors = array6;
 		mesh.uv = array4;
-		mesh.uv1 = array5;
+		mesh.uv2 = array5;
 		mesh.tangents = array3;
-		if (generateStrips)
-		{
-			mesh.SetTriangleStrip(array8, 0);
-		}
-		else
-		{
-			mesh.triangles = array7;
-		}
+		mesh.triangles = array7;
 		return mesh;
 	}
 

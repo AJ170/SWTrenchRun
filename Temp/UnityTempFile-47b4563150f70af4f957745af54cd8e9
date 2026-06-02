@@ -1,0 +1,291 @@
+-debug
+-target:library
+-nowarn:0169
+-langversion:4
+-out:Temp/Assembly-CSharp.dll
+-unsafe
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/Managed/UnityEngine.dll"
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/UnityExtensions/Unity/GUISystem/UnityEngine.UI.dll"
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/UnityExtensions/Unity/Networking/UnityEngine.Networking.dll"
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/UnityExtensions/Unity/TestRunner/UnityEngine.TestRunner.dll"
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/UnityExtensions/Unity/TestRunner/net35/unity-custom/nunit.framework.dll"
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/UnityExtensions/Unity/UnityAnalytics/UnityEngine.Analytics.dll"
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/UnityExtensions/Unity/UnityHoloLens/RuntimeEditor/UnityEngine.HoloLens.dll"
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/UnityExtensions/Unity/UnityVR/RuntimeEditor/UnityEngine.VR.dll"
+-r:Assets/Plugins/UnityServer.dll
+-r:"C:/Program Files/Unity/Hub/Editor/5.6.6f2/Editor/Data/Managed/UnityEditor.dll"
+-define:UNITY_5_3_OR_NEWER
+-define:UNITY_5_4_OR_NEWER
+-define:UNITY_5_5_OR_NEWER
+-define:UNITY_5_6_OR_NEWER
+-define:UNITY_5_6_6
+-define:UNITY_5_6
+-define:UNITY_5
+-define:UNITY_ANALYTICS
+-define:ENABLE_AUDIO
+-define:ENABLE_CACHING
+-define:ENABLE_CLOTH
+-define:ENABLE_DUCK_TYPING
+-define:ENABLE_GENERICS
+-define:ENABLE_PVR_GI
+-define:ENABLE_MICROPHONE
+-define:ENABLE_MULTIPLE_DISPLAYS
+-define:ENABLE_PHYSICS
+-define:ENABLE_RUNTIME_NAVMESH_BUILDING
+-define:ENABLE_SPRITERENDERER_FLIPPING
+-define:ENABLE_SPRITES
+-define:ENABLE_TERRAIN
+-define:ENABLE_RAKNET
+-define:ENABLE_UNET
+-define:ENABLE_LZMA
+-define:ENABLE_UNITYEVENTS
+-define:ENABLE_WEBCAM
+-define:ENABLE_WWW
+-define:ENABLE_CLOUD_SERVICES_COLLAB
+-define:ENABLE_CLOUD_SERVICES_ADS
+-define:ENABLE_CLOUD_HUB
+-define:ENABLE_CLOUD_PROJECT_ID
+-define:ENABLE_CLOUD_SERVICES_UNET
+-define:ENABLE_CLOUD_SERVICES_BUILD
+-define:ENABLE_CLOUD_LICENSE
+-define:ENABLE_EDITOR_METRICS
+-define:ENABLE_EDITOR_METRICS_CACHING
+-define:ENABLE_NATIVE_ARRAY
+-define:INCLUDE_DYNAMIC_GI
+-define:INCLUDE_GI
+-define:PLATFORM_SUPPORTS_MONO
+-define:RENDER_SOFTWARE_CURSOR
+-define:INCLUDE_PUBNUB
+-define:ENABLE_PLAYMODE_TESTS_RUNNER
+-define:ENABLE_SCRIPTING_NEW_CSHARP_COMPILER
+-define:ENABLE_VIDEO
+-define:UNITY_STANDALONE_WIN
+-define:UNITY_STANDALONE
+-define:ENABLE_SUBSTANCE
+-define:ENABLE_RUNTIME_GI
+-define:ENABLE_MOVIES
+-define:ENABLE_NETWORK
+-define:ENABLE_CRUNCH_TEXTURE_COMPRESSION
+-define:ENABLE_UNITYWEBREQUEST
+-define:ENABLE_CLOUD_SERVICES
+-define:ENABLE_CLOUD_SERVICES_ANALYTICS
+-define:ENABLE_CLOUD_SERVICES_PURCHASING
+-define:ENABLE_CLOUD_SERVICES_CRASH_REPORTING
+-define:ENABLE_EVENT_QUEUE
+-define:ENABLE_CLUSTERINPUT
+-define:ENABLE_VR
+-define:ENABLE_WEBSOCKET_HOST
+-define:ENABLE_MONO
+-define:NET_2_0
+-define:ENABLE_PROFILER
+-define:DEBUG
+-define:TRACE
+-define:UNITY_ASSERTIONS
+-define:UNITY_EDITOR
+-define:UNITY_EDITOR_64
+-define:UNITY_EDITOR_WIN
+-define:ENABLE_NATIVE_ARRAY_CHECKS
+-define:UNITY_TEAM_LICENSE
+"Assets/Scripts/Assembly - CSharp - first pass/ActivateTrigger.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/BlendMode.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/BlurEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/ColorCorrectionEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/Detonator.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorBurstEmitter.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorCloudRing.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorComponent.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorFireball.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorForce.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorGlow.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorHeatwave.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorLight.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorShockwave.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorSmoke.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorSound.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorSparks.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/DetonatorSpray.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/EdgeDetectEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUICameras.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUIQuadMgr.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUIQuadObj.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUIQuadObjDynamic.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUISprite.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUITextMgr.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUITextObj.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUITextureMgr.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GUITextureObj.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GameLevels.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GlowEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/GrayscaleEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/IPhoneController.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/IXWingController.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/ImageEffectBase.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/ImageEffects.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/KeyboardAndMouseController.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/LoopAddress.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/MeshCombineUtility.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/MeshSubsetCombineUtility.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/MotionBlur.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/NoiseEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/SSAOEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/SepiaToneEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/SndManager.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/TwirlEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/UnityTouchManager.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/VortexEffect.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/iPhoneInput.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/iPhoneSettings.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/iPhoneTouch.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/iPhoneTouchPhase.cs"
+"Assets/Scripts/Assembly - CSharp - first pass/iTouch.cs"
+"Assets/Scripts/Assembly - CSharp/CombineChildren.cs"
+"Assets/Scripts/Assembly - CSharp/Controller.cs"
+"Assets/Scripts/Assembly - CSharp/HitDistance.cs"
+"Assets/Scripts/Assembly - CSharp/MouseLook.cs"
+"Assets/Scripts/Assembly - UnityScript - first pass/DragRigidbody.cs"
+"Assets/Scripts/Assembly - UnityScript - first pass/FPSWalker.cs"
+"Assets/Scripts/Assembly - UnityScript - first pass/TimedObjectDestructor.cs"
+"Assets/Scripts/Assembly - UnityScript/AnimatedForce.cs"
+"Assets/Scripts/Assembly - UnityScript/AnimatedTextureUV.cs"
+"Assets/Scripts/Assembly - UnityScript/ApplicationLevels.cs"
+"Assets/Scripts/Assembly - UnityScript/BackWall.cs"
+"Assets/Scripts/Assembly - UnityScript/Background.cs"
+"Assets/Scripts/Assembly - UnityScript/BitmapExplosion_0.cs"
+"Assets/Scripts/Assembly - UnityScript/BrassMonkeyDetection.cs"
+"Assets/Scripts/Assembly - UnityScript/CameraEdit.cs"
+"Assets/Scripts/Assembly - UnityScript/Cannon.cs"
+"Assets/Scripts/Assembly - UnityScript/CannonContainer.cs"
+"Assets/Scripts/Assembly - UnityScript/CannonsLevelSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/CannonsManager.cs"
+"Assets/Scripts/Assembly - UnityScript/CenterConstraint.cs"
+"Assets/Scripts/Assembly - UnityScript/ChaseCam.cs"
+"Assets/Scripts/Assembly - UnityScript/ChaseCamera.cs"
+"Assets/Scripts/Assembly - UnityScript/ConstrainMotion.cs"
+"Assets/Scripts/Assembly - UnityScript/ControlsDisplay.cs"
+"Assets/Scripts/Assembly - UnityScript/Credits.cs"
+"Assets/Scripts/Assembly - UnityScript/CrosshairManager.cs"
+"Assets/Scripts/Assembly - UnityScript/DarthCockpit.cs"
+"Assets/Scripts/Assembly - UnityScript/DarthLaserControl.cs"
+"Assets/Scripts/Assembly - UnityScript/DarthObstaclesManager.cs"
+"Assets/Scripts/Assembly - UnityScript/DarthVaderChaseLevelSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/DarthVaderManager.cs"
+"Assets/Scripts/Assembly - UnityScript/DataManager.cs"
+"Assets/Scripts/Assembly - UnityScript/Detonator-Spray-Helper.cs"
+"Assets/Scripts/Assembly - UnityScript/DetonatorTest.cs"
+"Assets/Scripts/Assembly - UnityScript/DialogManager.cs"
+"Assets/Scripts/Assembly - UnityScript/DifficultySettings.cs"
+"Assets/Scripts/Assembly - UnityScript/DogFightArcadeSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/DogFightGameManager.cs"
+"Assets/Scripts/Assembly - UnityScript/DogFightLevelSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/EventDispatcher.cs"
+"Assets/Scripts/Assembly - UnityScript/EventTypes.cs"
+"Assets/Scripts/Assembly - UnityScript/ExhaustPort.cs"
+"Assets/Scripts/Assembly - UnityScript/ExhaustPortLevelSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/ExhaustPortManager.cs"
+"Assets/Scripts/Assembly - UnityScript/ExplosionManager.cs"
+"Assets/Scripts/Assembly - UnityScript/FloodWarning.cs"
+"Assets/Scripts/Assembly - UnityScript/ForcePowerManager.cs"
+"Assets/Scripts/Assembly - UnityScript/FramesPerSecond.cs"
+"Assets/Scripts/Assembly - UnityScript/FramesPerSecond_Modified.cs"
+"Assets/Scripts/Assembly - UnityScript/GameDemoVideo.cs"
+"Assets/Scripts/Assembly - UnityScript/GameEngine.cs"
+"Assets/Scripts/Assembly - UnityScript/GameOverDisplay.cs"
+"Assets/Scripts/Assembly - UnityScript/GameOverScreens.cs"
+"Assets/Scripts/Assembly - UnityScript/GamePreloader.cs"
+"Assets/Scripts/Assembly - UnityScript/GreeblePlane.cs"
+"Assets/Scripts/Assembly - UnityScript/HanSoloGameManager.cs"
+"Assets/Scripts/Assembly - UnityScript/HanSoloLevelSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/HitData.cs"
+"Assets/Scripts/Assembly - UnityScript/HorizontalSlider.cs"
+"Assets/Scripts/Assembly - UnityScript/IE8Alert.cs"
+"Assets/Scripts/Assembly - UnityScript/InfinitePlane.cs"
+"Assets/Scripts/Assembly - UnityScript/Instructions.cs"
+"Assets/Scripts/Assembly - UnityScript/Iphone.cs"
+"Assets/Scripts/Assembly - UnityScript/IphonesAvailable.cs"
+"Assets/Scripts/Assembly - UnityScript/ItouchFlightControls.cs"
+"Assets/Scripts/Assembly - UnityScript/JSonTest.cs"
+"Assets/Scripts/Assembly - UnityScript/LaserControl.cs"
+"Assets/Scripts/Assembly - UnityScript/LaserManager.cs"
+"Assets/Scripts/Assembly - UnityScript/LeadDetection.cs"
+"Assets/Scripts/Assembly - UnityScript/Leaderboard.cs"
+"Assets/Scripts/Assembly - UnityScript/LeaderboardManager.cs"
+"Assets/Scripts/Assembly - UnityScript/LeaderboardTests.cs"
+"Assets/Scripts/Assembly - UnityScript/LevelManager.cs"
+"Assets/Scripts/Assembly - UnityScript/LinkConstraint.cs"
+"Assets/Scripts/Assembly - UnityScript/ListenerObject.cs"
+"Assets/Scripts/Assembly - UnityScript/LivesDisplay.cs"
+"Assets/Scripts/Assembly - UnityScript/MD5.cs"
+"Assets/Scripts/Assembly - UnityScript/MainMenu.cs"
+"Assets/Scripts/Assembly - UnityScript/MissileLauncher.cs"
+"Assets/Scripts/Assembly - UnityScript/MissileTrajectory.cs"
+"Assets/Scripts/Assembly - UnityScript/MoviePlayBack.cs"
+"Assets/Scripts/Assembly - UnityScript/Obstacle.cs"
+"Assets/Scripts/Assembly - UnityScript/ObstacleContainer.cs"
+"Assets/Scripts/Assembly - UnityScript/ObstacleLevelSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/ObstaclesManager.cs"
+"Assets/Scripts/Assembly - UnityScript/OldLevelSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/OnDisableExplosion.cs"
+"Assets/Scripts/Assembly - UnityScript/Overlay.cs"
+"Assets/Scripts/Assembly - UnityScript/Panel.cs"
+"Assets/Scripts/Assembly - UnityScript/PlayList.cs"
+"Assets/Scripts/Assembly - UnityScript/PlayNow.cs"
+"Assets/Scripts/Assembly - UnityScript/Radar.cs"
+"Assets/Scripts/Assembly - UnityScript/RingRotate.cs"
+"Assets/Scripts/Assembly - UnityScript/SceneManager.cs"
+"Assets/Scripts/Assembly - UnityScript/ScoreDisplay.cs"
+"Assets/Scripts/Assembly - UnityScript/ScoreManager.cs"
+"Assets/Scripts/Assembly - UnityScript/ScreenInfo.cs"
+"Assets/Scripts/Assembly - UnityScript/Settings.cs"
+"Assets/Scripts/Assembly - UnityScript/SettingsDelegate.cs"
+"Assets/Scripts/Assembly - UnityScript/SettingsManager.cs"
+"Assets/Scripts/Assembly - UnityScript/SettingsService.cs"
+"Assets/Scripts/Assembly - UnityScript/SettingsTest.cs"
+"Assets/Scripts/Assembly - UnityScript/ShieldsDisplay.cs"
+"Assets/Scripts/Assembly - UnityScript/ShipModes.cs"
+"Assets/Scripts/Assembly - UnityScript/SkyboxFollow.cs"
+"Assets/Scripts/Assembly - UnityScript/SmoothFollow.cs"
+"Assets/Scripts/Assembly - UnityScript/SoundEngine.cs"
+"Assets/Scripts/Assembly - UnityScript/SourceAudio.cs"
+"Assets/Scripts/Assembly - UnityScript/StateManager.cs"
+"Assets/Scripts/Assembly - UnityScript/SurfaceCannonDestroyed.cs"
+"Assets/Scripts/Assembly - UnityScript/SurfaceCannonEmitterController.cs"
+"Assets/Scripts/Assembly - UnityScript/TieExplosionHack.cs"
+"Assets/Scripts/Assembly - UnityScript/TieFighter.cs"
+"Assets/Scripts/Assembly - UnityScript/TieFlightManager.cs"
+"Assets/Scripts/Assembly - UnityScript/TiePilot.cs"
+"Assets/Scripts/Assembly - UnityScript/TieRadarObject.cs"
+"Assets/Scripts/Assembly - UnityScript/TileSet.cs"
+"Assets/Scripts/Assembly - UnityScript/Torpedo.cs"
+"Assets/Scripts/Assembly - UnityScript/TowerCannons.cs"
+"Assets/Scripts/Assembly - UnityScript/TowerLaserBolt.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchContainer.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchContainerSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchCreationCompleteEvent.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchManager.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchManager_original.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchRunArcadeGameManager.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchRunArcadeSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchRunLevelSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchSectionCreatedEvent.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchSectionMoveEvent.cs"
+"Assets/Scripts/Assembly - UnityScript/TrenchTop.cs"
+"Assets/Scripts/Assembly - UnityScript/UIManager.cs"
+"Assets/Scripts/Assembly - UnityScript/VideoController.cs"
+"Assets/Scripts/Assembly - UnityScript/WhatSizeAmI.cs"
+"Assets/Scripts/Assembly - UnityScript/XWingFlightControls.cs"
+"Assets/Scripts/Assembly - UnityScript/XWingSettings.cs"
+"Assets/Scripts/Assembly - UnityScript/XcodeLoader.cs"
+"Assets/Scripts/Assembly - UnityScript/XwingCockpit.cs"
+"Assets/Scripts/Assembly - UnityScript/XwingEngine.cs"
+"Assets/Scripts/Assembly - UnityScript/XwingLaserBolt.cs"
+"Assets/Scripts/Assembly - UnityScript/XwingLaserHitEvent.cs"
+"Assets/Scripts/Assembly - UnityScript/XwingManager.cs"
+"Assets/Scripts/Assembly - UnityScript/YWing.cs"
+"Assets/Scripts/Assembly - UnityScript/YWingDisplay.cs"
+"Assets/Scripts/Assembly - UnityScript/YWingManager.cs"
+-r:"C:\Program Files\Unity\Hub\Editor\5.6.6f2\Editor\Data\MonoBleedingEdge\lib\mono\2.0-api\System.Runtime.Serialization.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\5.6.6f2\Editor\Data\MonoBleedingEdge\lib\mono\2.0-api\System.Xml.Linq.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\5.6.6f2\Editor\Data\MonoBleedingEdge\lib\mono\2.0-api\UnityScript.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\5.6.6f2\Editor\Data\MonoBleedingEdge\lib\mono\2.0-api\UnityScript.Lang.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\5.6.6f2\Editor\Data\MonoBleedingEdge\lib\mono\2.0-api\Boo.Lang.dll"
+-sdk:2.0

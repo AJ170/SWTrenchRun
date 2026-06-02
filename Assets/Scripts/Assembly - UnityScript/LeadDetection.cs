@@ -167,7 +167,7 @@ public class LeadDetection : MonoBehaviour
 		hitSize2 = hitSize * hitSize;
 		sm = SettingsManager.getInstance();
 		xfc = XWingFlightControls.getInstance();
-		StartCoroutine_Auto(startLeadChecking());
+		StartCoroutine(startLeadChecking());
 	}
 
 	private IEnumerator startLeadChecking()
@@ -181,7 +181,7 @@ public class LeadDetection : MonoBehaviour
 		{
 			cockpitDarth = GameObject.Find("Cockpit_Darth");
 		}
-		UnityScript.Lang.Array obj = cockpitDarth.renderer.materials;
+		UnityScript.Lang.Array obj = cockpitDarth.GetComponent<Renderer>().materials;
 		IEnumerator enumerator = UnityRuntimeServices.GetEnumerator(obj);
 		while (enumerator.MoveNext())
 		{

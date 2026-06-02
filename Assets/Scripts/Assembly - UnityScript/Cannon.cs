@@ -179,7 +179,7 @@ public class Cannon : MonoBehaviour
 		{
 			canFire = true;
 		}
-		StartCoroutine_Auto(lookAtTarget());
+		StartCoroutine(lookAtTarget());
 		if (HanSoloGameManager.getInstance().isStarted)
 		{
 			setAsSurfaceCannon();
@@ -196,9 +196,9 @@ public class Cannon : MonoBehaviour
 		falconTransform = XWingFlightControls.getInstance().falconPrefab.transform;
 		transformToLookAt = falconTransform;
 		gameObject.transform.parent.tag = "SurfaceCannon";
-		StartCoroutine_Auto(lookAtTarget());
-		StartCoroutine_Auto(destroyLater());
-		StartCoroutine_Auto(showLight());
+		StartCoroutine(lookAtTarget());
+		StartCoroutine(destroyLater());
+		StartCoroutine(showLight());
 	}
 
 	private IEnumerator lookAtTarget()
@@ -223,7 +223,7 @@ public class Cannon : MonoBehaviour
 			emitterTransform.Translate(0f, 10f, 0f);
 			emitterTransform.LookAt(transformToLookAt.position);
 			emitter.Emit(2);
-			StartCoroutine_Auto(showLight());
+			StartCoroutine(showLight());
 		}
 	}
 

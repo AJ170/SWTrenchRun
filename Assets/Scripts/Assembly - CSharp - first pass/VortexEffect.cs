@@ -4,11 +4,11 @@ using UnityEngine;
 [AddComponentMenu("Image Effects/Vortex")]
 public class VortexEffect : ImageEffectBase
 {
-	public Vector2 radius = radius;
+	public Vector2 radius = Vector2.zero;
 
 	public float angle = 50f;
 
-	public Vector2 center = center;
+	public Vector2 center = Vector2.zero;
 
 	private void OnRenderImage(RenderTexture source, RenderTexture destination)
 	{

@@ -10,7 +10,7 @@ public class DetonatorSmoke : DetonatorComponent
 
 	private const float _baseDamping = 0.1300004f;
 
-	private Color _baseColor = _baseColor;
+	private Color _baseColor = Color.white;
 
 	private float _scaledDuration;
 
@@ -52,7 +52,7 @@ public class DetonatorSmoke : DetonatorComponent
 	public void BuildSmokeA()
 	{
 		_smokeA = new GameObject("SmokeA");
-		_smokeAEmitter = (DetonatorBurstEmitter)_smokeA.AddComponent("DetonatorBurstEmitter");
+		_smokeAEmitter = (DetonatorBurstEmitter)_smokeA.AddComponent<DetonatorBurstEmitter>();
 		_smokeA.transform.parent = base.transform;
 		_smokeA.transform.localPosition = localPosition;
 		_smokeAEmitter.material = smokeAMaterial;
@@ -95,7 +95,7 @@ public class DetonatorSmoke : DetonatorComponent
 	public void BuildSmokeB()
 	{
 		_smokeB = new GameObject("SmokeB");
-		_smokeBEmitter = (DetonatorBurstEmitter)_smokeB.AddComponent("DetonatorBurstEmitter");
+		_smokeBEmitter = (DetonatorBurstEmitter)_smokeB.AddComponent<DetonatorBurstEmitter>();
 		_smokeB.transform.parent = base.transform;
 		_smokeB.transform.localPosition = localPosition;
 		_smokeBEmitter.material = smokeBMaterial;

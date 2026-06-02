@@ -32,8 +32,8 @@ public class HitData
 		pa = default(Vector3);
 		pb = default(Vector3);
 		hitTarget = t1.gameObject.transform;
-		rigidBody = t1.gameObject.rigidbody;
-		renderer = t1.gameObject.renderer;
+		rigidBody = t1.gameObject.GetComponent<Rigidbody>();
+		renderer = t1.gameObject.GetComponent<Renderer>();
 		hasHit = false;
 	}
 

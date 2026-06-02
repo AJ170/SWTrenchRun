@@ -14,7 +14,7 @@ public class DetonatorBurstEmitter : DetonatorComponent
 
 	private Color _baseColor = Color.white;
 
-	public Vector3 velocity = velocity;
+	public Vector3 velocity = Vector3.zero;
 
 	public float damping = 1f;
 
@@ -85,9 +85,9 @@ public class DetonatorBurstEmitter : DetonatorComponent
 
 	public void Awake()
 	{
-		_particleEmitter = (base.gameObject.AddComponent("EllipsoidParticleEmitter") as ParticleEmitter);
-		_particleRenderer = (base.gameObject.AddComponent("ParticleRenderer") as ParticleRenderer);
-		_particleAnimator = (base.gameObject.AddComponent("ParticleAnimator") as ParticleAnimator);
+		_particleEmitter = (base.gameObject.AddComponent<EllipsoidParticleEmitter>() as ParticleEmitter);
+		_particleRenderer = (base.gameObject.AddComponent<ParticleRenderer>() as ParticleRenderer);
+		_particleAnimator = (base.gameObject.AddComponent<ParticleAnimator>() as ParticleAnimator);
 		_particleEmitter.hideFlags = HideFlags.HideAndDontSave;
 		_particleRenderer.hideFlags = HideFlags.HideAndDontSave;
 		_particleAnimator.hideFlags = HideFlags.HideAndDontSave;

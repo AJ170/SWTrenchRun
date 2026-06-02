@@ -93,7 +93,7 @@ public class DarthCockpit : MonoBehaviour
 		explosion = ExplosionManager.getInstance().explosionLarge;
 		dashBoard = (GameObject.Find("Cockpit_Darth_Chase_Prefab") as GameObject);
 		crosshair = (GameObject.Find("Cockpit_Darth_Chase") as GameObject);
-		UnityScript.Lang.Array obj = crosshair.renderer.materials;
+		UnityScript.Lang.Array obj = crosshair.GetComponent<Renderer>().materials;
 		IEnumerator enumerator = UnityRuntimeServices.GetEnumerator(obj);
 		while (enumerator.MoveNext())
 		{
@@ -147,7 +147,7 @@ public class DarthCockpit : MonoBehaviour
 		}
 		else if (!doShowCockpit)
 		{
-			StartCoroutine_Auto(hide());
+			StartCoroutine(hide());
 		}
 	}
 
@@ -227,7 +227,7 @@ public class DarthCockpit : MonoBehaviour
 
 	public void finalizeFadeIn()
 	{
-		SoundEngine.getInstance().StartCoroutine_Auto(SoundEngine.getInstance().playImOnTheLeader());
+		SoundEngine.getInstance().StartCoroutine(SoundEngine.getInstance().playImOnTheLeader());
 	}
 
 	public void OnGUI()

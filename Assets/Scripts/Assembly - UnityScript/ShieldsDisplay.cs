@@ -112,7 +112,7 @@ public class ShieldsDisplay : MonoBehaviour
 		loadImages(ShipModes.shipMode);
 		shieldTexture = shield_5;
 		shieldValue = 5;
-		StartCoroutine_Auto(monitorShieldsAlpha());
+		StartCoroutine(monitorShieldsAlpha());
 	}
 
 	public void OnGUI()
@@ -241,11 +241,11 @@ public class ShieldsDisplay : MonoBehaviour
 			doShow = value;
 			if (doShow)
 			{
-				StartCoroutine_Auto(show());
+				StartCoroutine(show());
 			}
 			else if (!doShow)
 			{
-				StartCoroutine_Auto(hide());
+				StartCoroutine(hide());
 			}
 		}
 	}

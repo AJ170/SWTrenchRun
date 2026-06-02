@@ -44,11 +44,11 @@ public class HitDistance : MonoBehaviour
 
 	private float denom;
 
-	public Color lineColor = lineColor;
+	public Color lineColor = Color.white;
 
-	public Color lineColor1 = lineColor1;
+	public Color lineColor1 = Color.white;
 
-	public Color lineColor2 = lineColor2;
+	public Color lineColor2 = Color.white;
 
 	private void Start()
 	{

@@ -94,11 +94,11 @@ public class GameOverDisplay : MonoBehaviour
 			{
 				timesUp_img = (Texture2D)Resources.Load("bitmaps/alerts/outOfTime");
 			}
-			StartCoroutine_Auto(show());
+			StartCoroutine(show());
 		}
 		else if (!doShowCockpit)
 		{
-			StartCoroutine_Auto(hide());
+			StartCoroutine(hide());
 		}
 	}
 

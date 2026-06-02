@@ -15,9 +15,8 @@ public class MeshSubsetCombineUtility
 
 	public static Mesh[] Combine(MeshInstance[] combines, bool generateStrips)
 	{
+		// Triangle strips not supported in Unity 5+; always use triangle lists.
 		int num = 0;
-		int num2 = 0;
-		int num3 = 0;
 		int num4 = combines.Length;
 		for (int i = 0; i < num4; i++)
 		{
@@ -27,30 +26,6 @@ public class MeshSubsetCombineUtility
 				continue;
 			}
 			num += meshInstance.mesh.vertexCount;
-			if (generateStrips)
-			{
-				int num5 = meshInstance.mesh.GetTriangleStrip(meshInstance.subMeshIndex).Length;
-				if (num5 != 0)
-				{
-					num3 += num5;
-				}
-				else
-				{
-					generateStrips = false;
-				}
-			}
-		}
-		if (!generateStrips)
-		{
-			int num6 = combines.Length;
-			for (int j = 0; j < num6; j++)
-			{
-				MeshInstance meshInstance2 = combines[j];
-				if ((bool)meshInstance2.mesh)
-				{
-					num2 += meshInstance2.mesh.GetTriangles(meshInstance2.subMeshIndex).Length;
-				}
-			}
 		}
 		Vector3[] array = new Vector3[num];
 		Vector3[] array2 = new Vector3[num];
@@ -59,7 +34,6 @@ public class MeshSubsetCombineUtility
 		Vector2[] array5 = new Vector2[num];
 		Color[] array6 = new Color[num];
 		int[] array7 = new int[1];
-		int[] array8 = new int[1];
 		int offset = 0;
 		int num7 = combines.Length;
 		for (int k = 0; k < num7; k++)
@@ -111,7 +85,7 @@ public class MeshSubsetCombineUtility
 			MeshInstance meshInstance7 = combines[num12];
 			if ((bool)meshInstance7.mesh)
 			{
-				Copy(meshInstance7.mesh.vertexCount, meshInstance7.mesh.uv1, array5, ref offset);
+				Copy(meshInstance7.mesh.vertexCount, meshInstance7.mesh.uv2, array5, ref offset);
 			}
 		}
 		offset = 0;
@@ -125,7 +99,6 @@ public class MeshSubsetCombineUtility
 			}
 		}
 		int num15 = 0;
-		int num16 = 0;
 		int num17 = 0;
 		Mesh mesh = new Mesh();
 		mesh.name = "Combined Mesh";
@@ -133,7 +106,7 @@ public class MeshSubsetCombineUtility
 		mesh.normals = array2;
 		mesh.colors = array6;
 		mesh.uv = array4;
-		mesh.uv1 = array5;
+		mesh.uv2 = array5;
 		mesh.tangents = array3;
 		int num18 = 0;
 		int num19 = combines.Length;
@@ -156,35 +129,15 @@ public class MeshSubsetCombineUtility
 			{
 				continue;
 			}
-			if (generateStrips)
-			{
-				int[] triangleStrip = meshInstance10.mesh.GetTriangleStrip(meshInstance10.subMeshIndex);
-				array8 = new int[triangleStrip.Length];
-				for (int num24 = 0; num24 < triangleStrip.Length; num24++)
-				{
-					array8[num24 + num16] = triangleStrip[num24] + num17;
-				}
-				num16 = 0;
-			}
-			else
-			{
 				int[] triangles = meshInstance10.mesh.GetTriangles(meshInstance10.subMeshIndex);
-				array7 = new int[triangles.Length];
-				for (int num25 = 0; num25 < triangles.Length; num25++)
-				{
-					array7[num25 + num15] = triangles[num25] + num17;
-				}
-				num15 = 0;
+			array7 = new int[triangles.Length];
+			for (int num25 = 0; num25 < triangles.Length; num25++)
+			{
+				array7[num25 + num15] = triangles[num25] + num17;
 			}
+			num15 = 0;
 			num17 += meshInstance10.mesh.vertexCount;
-			if (generateStrips)
-			{
-				mesh.SetTriangleStrip(array8, num21);
-			}
-			else
-			{
-				mesh.SetTriangles(array7, num21);
-			}
+			mesh.SetTriangles(array7, num21);
 			array9[num21] = mesh;
 			num21++;
 		}

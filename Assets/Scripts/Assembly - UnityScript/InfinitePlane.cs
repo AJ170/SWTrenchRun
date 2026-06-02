@@ -58,7 +58,7 @@ public class InfinitePlane : MonoBehaviour
 		tfmTransform = tfm.transform;
 		targetTransform = target.transform;
 		thisTransform = transform;
-		thisRenderer = renderer;
+		thisRenderer = GetComponent<Renderer>();
 		Material material = thisRenderer.material;
 		Vector3 lossyScale = thisTransform.lossyScale;
 		float x = lossyScale.x / scaleModifier;

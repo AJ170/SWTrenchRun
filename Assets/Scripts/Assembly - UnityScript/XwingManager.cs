@@ -289,7 +289,7 @@ public class XwingManager : MonoBehaviour
 		shieldHits = XWingSettings.getInstance().shieldHitCount;
 		xfc = XWingFlightControls.getInstance();
 		se = SoundEngine.getInstance();
-		StartCoroutine_Auto(monitorShieldPowerUp());
+		StartCoroutine(monitorShieldPowerUp());
 	}
 
 	public IEnumerator monitorShieldPowerUp()
@@ -315,7 +315,7 @@ public class XwingManager : MonoBehaviour
 			if (!(forcePower < 0.2f))
 			{
 				applyForcePower = true;
-				StartCoroutine_Auto(setForcePowerOn());
+				StartCoroutine(setForcePowerOn());
 				SoundEngine.getInstance().playHeartBeat();
 			}
 		}
@@ -323,7 +323,7 @@ public class XwingManager : MonoBehaviour
 		{
 			setForcePowerOff();
 			applyForcePower = false;
-			StartCoroutine_Auto(updateForcePower());
+			StartCoroutine(updateForcePower());
 			SoundEngine.getInstance().stopHeartBeat();
 		}
 	}
@@ -354,7 +354,7 @@ public class XwingManager : MonoBehaviour
 			{
 				TieFlightManager.getInstance().applyBrakes(value: false);
 			}
-			StartCoroutine_Auto(returnFieldOfView());
+			StartCoroutine(returnFieldOfView());
 		}
 	}
 
@@ -444,7 +444,7 @@ public class XwingManager : MonoBehaviour
 			{
 				shieldHits--;
 				UnityEngine.Debug.Log("\t\t\t\t### SHIELD HIT: " + shieldHits);
-				StartCoroutine_Auto(checkShields());
+				StartCoroutine(checkShields());
 			}
 		}
 	}
@@ -457,11 +457,11 @@ public class XwingManager : MonoBehaviour
 			lastCollider = other.gameObject;
 			if (GameLevels.currentLevel == GameLevels.DOG_FIGHT_ARCADE || GameLevels.currentLevel == GameLevels.DOG_FIGHT || GameLevels.currentLevel == GameLevels.ESCAPE)
 			{
-				StartCoroutine_Auto(dieDogFightStyle());
+				StartCoroutine(dieDogFightStyle());
 			}
 			else
 			{
-				StartCoroutine_Auto(die());
+				StartCoroutine(die());
 			}
 		}
 	}
@@ -480,7 +480,7 @@ public class XwingManager : MonoBehaviour
 				shieldHits--;
 				se.playXwingShieldFlak();
 				UnityEngine.Debug.Log("\t\t\t\t### SHIELD HIT SURFACE CANNON: " + shieldHits);
-				StartCoroutine_Auto(checkShields());
+				StartCoroutine(checkShields());
 			}
 		}
 	}
@@ -534,7 +534,7 @@ public class XwingManager : MonoBehaviour
 	public void dieFromBackWall()
 	{
 		canComeBackToLife = true;
-		StartCoroutine_Auto(die());
+		StartCoroutine(die());
 	}
 
 	public IEnumerator die()

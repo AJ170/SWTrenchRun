@@ -208,7 +208,7 @@ public class TieFlightManager : MonoBehaviour
 		{
 			notifyCreationCompleteListeners();
 		}
-		StartCoroutine_Auto(moveToXwing());
+		StartCoroutine(moveToXwing());
 	}
 
 	public void setFieldSizeAndTieStartDepth()
@@ -380,7 +380,7 @@ public class TieFlightManager : MonoBehaviour
 			while (enumerator.MoveNext())
 			{
 				TieFighter tieFighter = (TieFighter)RuntimeServices.Coerce(enumerator.Current, typeof(TieFighter));
-				tieFighter.StartCoroutine_Auto(tieFighter.fadeOutEngines());
+				tieFighter.StartCoroutine(tieFighter.fadeOutEngines());
 				UnityRuntimeServices.Update(enumerator, tieFighter);
 			}
 		}
@@ -442,7 +442,7 @@ public class TieFlightManager : MonoBehaviour
 			}
 			if (totalTiesDestroyed == 0 && SettingsDelegate.gameLevel == GameLevels.ESCAPE)
 			{
-				SoundEngine.getInstance().StartCoroutine_Auto(SoundEngine.getInstance().playDontGetCocky());
+				SoundEngine.getInstance().StartCoroutine(SoundEngine.getInstance().playDontGetCocky());
 			}
 			totalTiesDestroyed++;
 			if (GameLevels.currentLevel == GameLevels.HAN_SOLO || GameLevels.currentLevel == GameLevels.HAN_SOLO_ARCADE || (ties.length != 0 && (ties.length != 1 || !darthStillAlive)))
@@ -747,7 +747,7 @@ public class TieFlightManager : MonoBehaviour
 			targets.Push(gameObject2);
 			gameObject2.transform.parent = targetParent.transform;
 		}
-		targetParent.AddComponent("CombineChildren");
+		targetParent.AddComponent<CombineChildren>();
 		targetParent.transform.position = transform.position;
 		if (GameLevels.currentLevel == GameLevels.ESCAPE)
 		{
@@ -805,7 +805,7 @@ public class TieFlightManager : MonoBehaviour
 			targets.Push(gameObject2);
 			gameObject2.transform.parent = targetParent.transform;
 		}
-		targetParent.AddComponent("CombineChildren");
+		targetParent.AddComponent<CombineChildren>();
 		targetParent.transform.position = transform.position;
 		if (DifficultySettings.difficulty == DifficultySettings.EASY)
 		{
@@ -872,7 +872,7 @@ public class TieFlightManager : MonoBehaviour
 			targets.Push(gameObject2);
 			gameObject2.transform.parent = targetParent.transform;
 		}
-		targetParent.AddComponent("CombineChildren");
+		targetParent.AddComponent<CombineChildren>();
 		targetParent.transform.position = transform.position;
 		targetParent.transform.localScale = new Vector3(0.45f, 1f, 1f);
 	}

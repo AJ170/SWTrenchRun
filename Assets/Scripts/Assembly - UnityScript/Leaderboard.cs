@@ -311,7 +311,7 @@ public class Leaderboard : MonoBehaviour, IEvaluationDomainProvider
 	public void Start()
 	{
 		UnityEngine.Debug.Log("Leaderboard.Start()");
-		StartCoroutine_Auto(resolveBaseURL());
+		StartCoroutine(resolveBaseURL());
 	}
 
 	public IEnumerator resolveBaseURL()
@@ -386,29 +386,29 @@ public class Leaderboard : MonoBehaviour, IEvaluationDomainProvider
 		if (missionButtonRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
 			currentView = VIEW_LEADERBOARD_MISSION;
-			StartCoroutine_Auto(getScore(MODE_MISSION));
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			StartCoroutine(getScore(MODE_MISSION));
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			isMouseReleased = true;
 		}
 		if (TRAButtonRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
 			currentView = VIEW_LEADERBOARD_TRA;
-			StartCoroutine_Auto(getScore(MODE_TRA));
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			StartCoroutine(getScore(MODE_TRA));
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			isMouseReleased = true;
 		}
 		if (DFAButtonRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
 			currentView = VIEW_LEADERBOARD_DFA;
-			StartCoroutine_Auto(getScore(MODE_DFA));
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			StartCoroutine(getScore(MODE_DFA));
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			isMouseReleased = true;
 		}
 		if (HSAButtonRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
 			currentView = VIEW_LEADERBOARD_HSA;
-			StartCoroutine_Auto(getScore(MODE_HSA));
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			StartCoroutine(getScore(MODE_HSA));
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			isMouseReleased = true;
 		}
 		isMouseReleased = false;
@@ -738,7 +738,7 @@ public class Leaderboard : MonoBehaviour, IEvaluationDomainProvider
 			}
 			else
 			{
-				StartCoroutine_Auto(addScore());
+				StartCoroutine(addScore());
 			}
 		}
 		if (showNameAlert)
@@ -836,7 +836,7 @@ public class Leaderboard : MonoBehaviour, IEvaluationDomainProvider
 		}
 		else if (a == VIEW_LEADERBOARD_MISSION)
 		{
-			StartCoroutine_Auto(getScore(MODE_MISSION));
+			StartCoroutine(getScore(MODE_MISSION));
 		}
 	}
 
@@ -854,7 +854,7 @@ public class Leaderboard : MonoBehaviour, IEvaluationDomainProvider
 	{
 	}
 
-	public override EvaluationDomain GetEvaluationDomain()
+	public EvaluationDomain GetEvaluationDomain()
 	{
 		if (_domain457 == null)
 		{
@@ -863,7 +863,7 @@ public class Leaderboard : MonoBehaviour, IEvaluationDomainProvider
 		return _domain457;
 	}
 
-	public override string[] GetImports()
+	public string[] GetImports()
 	{
 		return new string[3]
 		{

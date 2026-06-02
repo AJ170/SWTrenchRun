@@ -32,7 +32,7 @@ public class FramesPerSecond_Modified : MonoBehaviour
 		{
 			go = new GameObject();
 			go.name = "FPS";
-			go.AddComponent("FramesPerSecond_Modified");
+			go.AddComponent<FramesPerSecond_Modified>();
 			instance = (FramesPerSecond_Modified)go.GetComponent("FramesPerSecond_Modified");
 		}
 		return instance;

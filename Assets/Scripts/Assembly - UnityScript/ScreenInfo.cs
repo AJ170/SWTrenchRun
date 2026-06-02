@@ -213,7 +213,7 @@ public class ScreenInfo : MonoBehaviour
 			{
 				SettingsManager.getInstance().goFullScreen = false;
 			}
-			StartCoroutine_Auto(setFullScreen(value: false));
+			StartCoroutine(setFullScreen(value: false));
 		}
 		else
 		{
@@ -222,7 +222,7 @@ public class ScreenInfo : MonoBehaviour
 			{
 				SettingsManager.getInstance().goFullScreen = true;
 			}
-			StartCoroutine_Auto(setFullScreen(value: true));
+			StartCoroutine(setFullScreen(value: true));
 		}
 	}
 
@@ -267,7 +267,7 @@ public class ScreenInfo : MonoBehaviour
 			{
 				UIManager.getInstance().updateFullScreenSelection(0);
 			}
-			StartCoroutine_Auto(setFullScreen(value: false));
+			StartCoroutine(setFullScreen(value: false));
 		}
 	}
 
@@ -281,7 +281,7 @@ public class ScreenInfo : MonoBehaviour
 	{
 		instance = this;
 		xfc = XWingFlightControls.getInstance();
-		StartCoroutine_Auto(checkLoad());
+		StartCoroutine(checkLoad());
 	}
 
 	public IEnumerator checkLoad()
@@ -399,14 +399,14 @@ public class ScreenInfo : MonoBehaviour
 				}
 				if (GameEngine.GAME_STATE == GameEngine.GAME_STATE_IS_PLAYING)
 				{
-					UIManager.getInstance().StartCoroutine_Auto(UIManager.getInstance().pauseGame());
+					UIManager.getInstance().StartCoroutine(UIManager.getInstance().pauseGame());
 				}
 			}
 			else
 			{
 				PlayerPrefs.SetInt("fullScreen", 1);
 			}
-			StartCoroutine_Auto(monitorScreenCheck());
+			StartCoroutine(monitorScreenCheck());
 		}
 		lastWidth = Screen.width;
 		swHalf = width * 0.5f;

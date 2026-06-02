@@ -309,7 +309,7 @@ public class LeaderboardManager : MonoBehaviour, IEvaluationDomainProvider
 	{
 	}
 
-	public override EvaluationDomain GetEvaluationDomain()
+	public EvaluationDomain GetEvaluationDomain()
 	{
 		if (_domain465 == null)
 		{
@@ -318,7 +318,7 @@ public class LeaderboardManager : MonoBehaviour, IEvaluationDomainProvider
 		return _domain465;
 	}
 
-	public override string[] GetImports()
+	public string[] GetImports()
 	{
 		return new string[2]
 		{

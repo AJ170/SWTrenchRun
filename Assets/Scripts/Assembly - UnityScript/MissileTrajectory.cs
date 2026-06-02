@@ -9,7 +9,7 @@ public class MissileTrajectory : MonoBehaviour
 
 	public void FixedUpdate()
 	{
-		rigidbody.AddForce(transform.TransformDirection(Vector3.forward) * 200f);
+		GetComponent<Rigidbody>().AddForce(transform.TransformDirection(Vector3.forward) * 200f);
 	}
 
 	public void OnCollisionEnter(Collision collision)

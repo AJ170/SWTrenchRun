@@ -118,12 +118,12 @@ public class Instructions : MonoBehaviour
 			my = num - (mousePosition2.y - ((float)Screen.height * 0.5f - 270f));
 			if (scoringRect.Contains(new Vector2(mx, my)) && isMouseDown)
 			{
-				MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+				MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 				CURRENT_SECTION = SECTION_SCORING;
 			}
 			else if (controlsRect.Contains(new Vector2(mx, my)) && isMouseDown)
 			{
-				MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+				MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 				CURRENT_SECTION = SECTION_CONTROLS;
 			}
 			GUI.BeginGroup(new Rect((float)Screen.width * 0.5f - 405f, (float)Screen.height * 0.5f - 270f, 810f, 540f));

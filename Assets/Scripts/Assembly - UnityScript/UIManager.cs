@@ -346,7 +346,7 @@ public class UIManager : MonoBehaviour
 		UnityEngine.Debug.Log("::::::::::::::: DID QUIT GAME");
 		GameEngine.didQuit = true;
 		unPauseGame();
-		GameEngine.getInstance().StartCoroutine_Auto(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
+		GameEngine.getInstance().StartCoroutine(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
 	}
 
 	private void drawSlider()
@@ -395,7 +395,7 @@ public class UIManager : MonoBehaviour
 		{
 			if (ScreenInfo.isIE8Win7)
 			{
-				DialogManager.getInstance().StartCoroutine_Auto(DialogManager.getInstance().showDialog(DialogManager.ALERT_IE8, isModal: true));
+				DialogManager.getInstance().StartCoroutine(DialogManager.getInstance().showDialog(DialogManager.ALERT_IE8, isModal: true));
 			}
 			else
 			{
@@ -407,7 +407,7 @@ public class UIManager : MonoBehaviour
 		{
 			if (ScreenInfo.isIE8Win7)
 			{
-				DialogManager.getInstance().StartCoroutine_Auto(DialogManager.getInstance().showDialog(DialogManager.ALERT_IE8, isModal: true));
+				DialogManager.getInstance().StartCoroutine(DialogManager.getInstance().showDialog(DialogManager.ALERT_IE8, isModal: true));
 			}
 			else
 			{
@@ -433,7 +433,7 @@ public class UIManager : MonoBehaviour
 			PlayerPrefs.SetInt("fullScreen", fullScreenSelection);
 			if (SettingsManager.getInstance() != null)
 			{
-				ScreenInfo.getInstance().StartCoroutine_Auto(ScreenInfo.getInstance().setFullScreen((fullScreenSelection != 0) ? true : false));
+				ScreenInfo.getInstance().StartCoroutine(ScreenInfo.getInstance().setFullScreen((fullScreenSelection != 0) ? true : false));
 			}
 		}
 		currentFullScreen = fullScreenSelection;
@@ -680,7 +680,7 @@ public class UIManager : MonoBehaviour
 			{
 				UnityEngine.Debug.Log("TURRET CLICKED");
 				xfc.lastCannon = ((xfc.lastCannon == 0) ? 1 : 0);
-				xfc.StartCoroutine_Auto(xfc.setCurrentTurret(xfc.lastCannon));
+				xfc.StartCoroutine(xfc.setCurrentTurret(xfc.lastCannon));
 			}
 			else
 			{
@@ -689,7 +689,7 @@ public class UIManager : MonoBehaviour
 		}
 		if ((UnityEngine.Input.GetKeyUp(KeyCode.P) || (UnityEngine.Input.GetKeyUp(KeyCode.Escape) && !Screen.fullScreen)) && GameEngine.GAME_STATE != GameEngine.GAME_STATE_SUB_LEVEL_PAUSE && GameEngine.GAME_STATE != GameEngine.GAME_STATE_SWITCHING_SCENES && GameEngine.GAME_STATE != GameEngine.GAME_STATE_LOADING_TRENCH && GameEngine.GAME_STATE != GameEngine.GAME_STATE_PAUSED && GameEngine.GAME_STATE != GameEngine.GAME_STATE_GAME_OVER)
 		{
-			StartCoroutine_Auto(pauseGame());
+			StartCoroutine(pauseGame());
 		}
 	}
 
@@ -745,7 +745,7 @@ public class UIManager : MonoBehaviour
 						if (GameEngine.GAME_STATE != GameEngine.GAME_STATE_SUB_LEVEL_PAUSE && GameEngine.GAME_STATE != GameEngine.GAME_STATE_SWITCHING_SCENES && GameEngine.GAME_STATE != GameEngine.GAME_STATE_LOADING_TRENCH && GameEngine.GAME_STATE != GameEngine.GAME_STATE_PAUSED && GameEngine.GAME_STATE != GameEngine.GAME_STATE_GAME_OVER)
 						{
 							UnityEngine.Debug.Log("Pausing game because of a touch");
-							StartCoroutine_Auto(pauseGame());
+							StartCoroutine(pauseGame());
 						}
 						else if (GameEngine.GAME_STATE == GameEngine.GAME_STATE_PAUSED)
 						{
@@ -761,7 +761,7 @@ public class UIManager : MonoBehaviour
 							{
 								UnityEngine.Debug.Log("TURRET CLICKED");
 								xfc.lastCannon = ((xfc.lastCannon == 0) ? 1 : 0);
-								xfc.StartCoroutine_Auto(xfc.setCurrentTurret(xfc.lastCannon));
+								xfc.StartCoroutine(xfc.setCurrentTurret(xfc.lastCannon));
 							}
 							else
 							{

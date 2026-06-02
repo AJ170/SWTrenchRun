@@ -49,7 +49,7 @@ public class AnimatedTextureUV : MonoBehaviour
 
 	public void Start()
 	{
-		StartCoroutine_Auto(doBlink());
+		StartCoroutine(doBlink());
 	}
 
 	public IEnumerator doBlink()

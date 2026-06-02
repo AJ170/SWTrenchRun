@@ -95,7 +95,7 @@ public class VideoController : MonoBehaviour
 
 	public void Start()
 	{
-		StartCoroutine_Auto(checkLoad());
+		StartCoroutine(checkLoad());
 	}
 
 	public IEnumerator checkLoad()

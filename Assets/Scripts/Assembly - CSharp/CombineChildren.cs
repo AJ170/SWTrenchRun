@@ -18,7 +18,7 @@ public class CombineChildren : MonoBehaviour
 		for (int i = 0; i < componentsInChildren.Length; i++)
 		{
 			MeshFilter meshFilter = (MeshFilter)componentsInChildren[i];
-			Renderer renderer = componentsInChildren[i].renderer;
+			Renderer renderer = componentsInChildren[i].GetComponent<Renderer>();
 			MeshInstance val = default(MeshInstance);
 			val.mesh = meshFilter.sharedMesh;
 			if (!(renderer != null) || !renderer.enabled || !(val.mesh != null))
@@ -71,7 +71,7 @@ public class CombineChildren : MonoBehaviour
 				gameObject.transform.localPosition = Vector3.zero;
 				gameObject.AddComponent(typeof(MeshFilter));
 				gameObject.AddComponent(typeof(MeshRenderer));
-				gameObject.renderer.material = (Material)dictionaryEntry.Key;
+				gameObject.GetComponent<Renderer>().material = (Material)dictionaryEntry.Key;
 				MeshFilter meshFilter3 = (MeshFilter)gameObject.GetComponent(typeof(MeshFilter));
 				meshFilter3.mesh = MeshCombineUtility.Combine(array, generateTriangleStrips);
 			}

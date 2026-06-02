@@ -89,7 +89,7 @@ public class ControlsDisplay : MonoBehaviour
 		doFade = false;
 		alpha = 0f;
 		doFadeIn = true;
-		StartCoroutine_Auto(doFadeOut());
+		StartCoroutine(doFadeOut());
 	}
 
 	private IEnumerator doFadeOut()

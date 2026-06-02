@@ -403,7 +403,7 @@ public class TieFighter : MonoBehaviour
 		setupPrefabs();
 		mainCamera = TieFlightManager.getInstance().mainCamera;
 		thisTransform = transform;
-		thisRigidbody = rigidbody;
+		thisRigidbody = GetComponent<Rigidbody>();
 		if (isDarthVader)
 		{
 			darthTieFighter_parent_transform = (GameObject.Find("DarthTieFighter_parent") as GameObject).transform;
@@ -417,7 +417,7 @@ public class TieFighter : MonoBehaviour
 			currentTarget = xwing;
 			currentTargetTransform = currentTarget.transform;
 			updateRotationVector();
-			StartCoroutine_Auto(doNextTargetWait());
+			StartCoroutine(doNextTargetWait());
 		}
 		else
 		{
@@ -425,13 +425,13 @@ public class TieFighter : MonoBehaviour
 		}
 		if (GameLevels.currentLevel == GameLevels.HAN_SOLO || GameLevels.currentLevel == GameLevels.HAN_SOLO_ARCADE)
 		{
-			StartCoroutine_Auto(doNextTargetWait());
+			StartCoroutine(doNextTargetWait());
 			canFireLasers = true;
 			canTargetXwing = true;
 		}
 		else
 		{
-			StartCoroutine_Auto(finalizeInit());
+			StartCoroutine(finalizeInit());
 		}
 		playEngines();
 	}
@@ -565,14 +565,14 @@ public class TieFighter : MonoBehaviour
 			currentTargetTransform = currentTarget.transform;
 			if (currentTarget == xwing)
 			{
-				StartCoroutine_Auto(setXwingTarget(value: true));
+				StartCoroutine(setXwingTarget(value: true));
 			}
 			else
 			{
-				StartCoroutine_Auto(setXwingTarget(value: false));
+				StartCoroutine(setXwingTarget(value: false));
 			}
 			updateRotationVector();
-			StartCoroutine_Auto(doNextTargetWait());
+			StartCoroutine(doNextTargetWait());
 		}
 	}
 
@@ -697,7 +697,7 @@ public class TieFighter : MonoBehaviour
 			updateTargeting();
 			if (canFireLasers)
 			{
-				StartCoroutine_Auto(fireLasers());
+				StartCoroutine(fireLasers());
 			}
 		}
 	}
@@ -714,12 +714,12 @@ public class TieFighter : MonoBehaviour
 		{
 			if (!isChasingXwing && !chaseYWing)
 			{
-				StartCoroutine_Auto(setXwingTarget(value: true));
+				StartCoroutine(setXwingTarget(value: true));
 			}
 		}
 		else if (isChasingXwing && !chaseYWing)
 		{
-			StartCoroutine_Auto(setXwingTarget(value: false));
+			StartCoroutine(setXwingTarget(value: false));
 			getNextTarget();
 		}
 	}
@@ -772,7 +772,7 @@ public class TieFighter : MonoBehaviour
 		if (!SoundEngine.isMuted)
 		{
 			tieEngine.volume = 0f;
-			StartCoroutine_Auto(fadeInEngines(tieEngine));
+			StartCoroutine(fadeInEngines(tieEngine));
 		}
 	}
 
@@ -860,7 +860,7 @@ public class TieFighter : MonoBehaviour
 
 	public void OnParticleCollision(GameObject obj)
 	{
-		if (obj.name.ToLower().IndexOf("tie") <= -1 && collider.gameObject.name.ToLower().IndexOf("xwing") <= -1 && !isDarthHurling)
+		if (obj.name.ToLower().IndexOf("tie") <= -1 && GetComponent<Collider>().gameObject.name.ToLower().IndexOf("xwing") <= -1 && !isDarthHurling)
 		{
 			ScoreManager.getInstance().updateShotsHit();
 			updateHitCount();
@@ -943,7 +943,7 @@ public class TieFighter : MonoBehaviour
 					isDarthHurling = true;
 					TieFlightManager.getInstance().removeTie(transform.gameObject);
 					playExplosion();
-					StartCoroutine_Auto(finalizeDarthDestruction());
+					StartCoroutine(finalizeDarthDestruction());
 				}
 				else
 				{
@@ -951,7 +951,7 @@ public class TieFighter : MonoBehaviour
 					TieFlightManager.getInstance().removeTie(transform.gameObject);
 					thisTransform.localScale = Vector3.zero;
 					playExplosion();
-					StartCoroutine_Auto(finalizeDestruction());
+					StartCoroutine(finalizeDestruction());
 				}
 			}
 			else
@@ -992,7 +992,7 @@ public class TieFighter : MonoBehaviour
 		currentTargetTransform = currentTarget.transform;
 		updateRotationVector();
 		tieEngine.Stop();
-		StartCoroutine_Auto(finalizeHanSoloFlyAwayTieDestruction());
+		StartCoroutine(finalizeHanSoloFlyAwayTieDestruction());
 	}
 
 	private IEnumerator finalizeDarthDestruction()

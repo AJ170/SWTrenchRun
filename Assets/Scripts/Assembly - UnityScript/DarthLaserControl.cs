@@ -38,7 +38,7 @@ public class DarthLaserControl : MonoBehaviour
 
 	public void Start()
 	{
-		thisRenderer = transform.renderer;
+		thisRenderer = transform.GetComponent<Renderer>();
 		resetLaser();
 	}
 

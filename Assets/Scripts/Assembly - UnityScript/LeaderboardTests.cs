@@ -93,7 +93,7 @@ public class LeaderboardTests : MonoBehaviour, IEvaluationDomainProvider
 	{
 		if (Input.GetMouseButton(0))
 		{
-			StartCoroutine_Auto(addScore());
+			StartCoroutine(addScore());
 		}
 	}
 
@@ -134,7 +134,7 @@ public class LeaderboardTests : MonoBehaviour, IEvaluationDomainProvider
 	{
 	}
 
-	public override EvaluationDomain GetEvaluationDomain()
+	public EvaluationDomain GetEvaluationDomain()
 	{
 		if (_domain460 == null)
 		{
@@ -143,7 +143,7 @@ public class LeaderboardTests : MonoBehaviour, IEvaluationDomainProvider
 		return _domain460;
 	}
 
-	public override string[] GetImports()
+	public string[] GetImports()
 	{
 		return new string[2]
 		{

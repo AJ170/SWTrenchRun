@@ -7,11 +7,11 @@ public class DetonatorCloudRing : DetonatorComponent
 
 	private float _baseDuration = 5f;
 
-	private Vector3 _baseVelocity = _baseVelocity;
+	private Vector3 _baseVelocity = Vector3.zero;
 
 	private Color _baseColor = Color.white;
 
-	private Vector3 _baseForce = _baseForce;
+	private Vector3 _baseForce = Vector3.zero;
 
 	private GameObject _cloudRing;
 
@@ -38,7 +38,7 @@ public class DetonatorCloudRing : DetonatorComponent
 	public void BuildCloudRing()
 	{
 		_cloudRing = new GameObject("CloudRing");
-		_cloudRingEmitter = (DetonatorBurstEmitter)_cloudRing.AddComponent("DetonatorBurstEmitter");
+		_cloudRingEmitter = (DetonatorBurstEmitter)_cloudRing.AddComponent<DetonatorBurstEmitter>();
 		_cloudRing.transform.parent = base.transform;
 		_cloudRing.transform.localPosition = localPosition;
 		_cloudRingEmitter.material = cloudRingMaterial;

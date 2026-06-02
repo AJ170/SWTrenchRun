@@ -95,7 +95,7 @@ public class IE8Alert : MonoBehaviour
 			}
 			else
 			{
-				StartCoroutine_Auto(hide());
+				StartCoroutine(hide());
 			}
 		}
 		float a = alpha;
@@ -119,7 +119,7 @@ public class IE8Alert : MonoBehaviour
 			}
 			else
 			{
-				StartCoroutine_Auto(show());
+				StartCoroutine(show());
 			}
 		}
 		else if (Time.timeScale == 0f)
@@ -128,13 +128,13 @@ public class IE8Alert : MonoBehaviour
 		}
 		else
 		{
-			StartCoroutine_Auto(hide());
+			StartCoroutine(hide());
 		}
 	}
 
 	public void finalizeHide()
 	{
-		DialogManager.getInstance().StartCoroutine_Auto(DialogManager.getInstance().closeDialog(gameObject));
+		DialogManager.getInstance().StartCoroutine(DialogManager.getInstance().closeDialog(gameObject));
 	}
 
 	public IEnumerator hide()

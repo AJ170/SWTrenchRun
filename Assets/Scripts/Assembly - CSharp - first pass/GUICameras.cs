@@ -15,7 +15,7 @@ public class GUICameras : MonoBehaviour
 	{
 		foreach (Transform item in base.gameObject.transform)
 		{
-			guiCamera = item.camera;
+			guiCamera = item.GetComponent<Camera>();
 		}
 	}
 }

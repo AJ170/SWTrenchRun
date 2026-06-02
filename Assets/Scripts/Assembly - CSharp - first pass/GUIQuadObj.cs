@@ -37,7 +37,7 @@ public class GUIQuadObj : MonoBehaviour
 
 	public float mRotation;
 
-	public Vector2 mScale = mScale;
+	public Vector2 mScale = Vector2.zero;
 
 	public Vector2 mUV;
 

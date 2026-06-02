@@ -481,7 +481,7 @@ public class BrassMonkeyDetection : MonoBehaviour
 		{
 			if (RuntimeServices.ToBool(p))
 			{
-				uIManager.StartCoroutine_Auto(uIManager.pauseGame());
+				uIManager.StartCoroutine(uIManager.pauseGame());
 			}
 			else
 			{

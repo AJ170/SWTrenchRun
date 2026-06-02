@@ -199,19 +199,19 @@ public class LevelManager
 		int assignedState = tc.assignedState;
 		if (assignedState == TrenchContainerSettings.HAN_SOLO_ENTER_TURRET)
 		{
-			hgm.StartCoroutine_Auto(hgm.handleTrenchSectionMove(tc));
+			hgm.StartCoroutine(hgm.handleTrenchSectionMove(tc));
 		}
 		else if (assignedState == TrenchContainerSettings.HAN_SOLO_SECTION)
 		{
-			hgm.StartCoroutine_Auto(hgm.handleTrenchSectionMove(tc));
+			hgm.StartCoroutine(hgm.handleTrenchSectionMove(tc));
 		}
 		else if (assignedState == TrenchContainerSettings.HAN_SOLO_TRANSITION_TIES)
 		{
-			hgm.StartCoroutine_Auto(hgm.handleTrenchSectionMove(tc));
+			hgm.StartCoroutine(hgm.handleTrenchSectionMove(tc));
 		}
 		else if (assignedState == TrenchContainerSettings.HAN_SOLO_EXIT_TURRET)
 		{
-			hgm.StartCoroutine_Auto(hgm.handleTrenchSectionMove(tc));
+			hgm.StartCoroutine(hgm.handleTrenchSectionMove(tc));
 		}
 	}
 

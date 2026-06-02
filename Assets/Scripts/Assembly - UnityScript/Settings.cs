@@ -267,7 +267,7 @@ public class Settings : MonoBehaviour
 		currentFullScreen = fullScreenSelection;
 		if (fullScreenSelection == 1)
 		{
-			ScreenInfo.getInstance().StartCoroutine_Auto(ScreenInfo.getInstance().setFullScreen(value: true));
+			ScreenInfo.getInstance().StartCoroutine(ScreenInfo.getInstance().setFullScreen(value: true));
 		}
 		level = PlayerPrefs.GetFloat("sensitivityLevel");
 		if (!(level > 0f))
@@ -292,7 +292,7 @@ public class Settings : MonoBehaviour
 			ffSensitivity = (int)PlayerPrefs.GetFloat("freeFlightSensitivity");
 			int num2 = tfSensitivity;
 			int num3 = ffSensitivity;
-			StartCoroutine_Auto(loadImages());
+			StartCoroutine(loadImages());
 		}
 	}
 
@@ -386,13 +386,13 @@ public class Settings : MonoBehaviour
 		if (invertOnRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
 			invertSelection = 1;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			isMouseReleased = false;
 		}
 		else if (invertOffRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
 			invertSelection = 0;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			isMouseReleased = false;
 		}
 		GUI.BeginGroup(invert_btn_set_rect);
@@ -420,13 +420,13 @@ public class Settings : MonoBehaviour
 	{
 		if (musicOnRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			musicSelection = 1;
 			isMouseReleased = false;
 		}
 		else if (musicOffRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			musicSelection = 0;
 			isMouseReleased = false;
 		}
@@ -449,11 +449,11 @@ public class Settings : MonoBehaviour
 			SoundEngine.setMusicMute((musicSelection == 0) ? true : false);
 			if (musicSelection == 0)
 			{
-				MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().fadeOut());
+				MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().fadeOut());
 			}
 			else if (musicSelection == 1)
 			{
-				MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playOneSong());
+				MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playOneSong());
 			}
 		}
 		currentMusic = musicSelection;
@@ -463,13 +463,13 @@ public class Settings : MonoBehaviour
 	{
 		if (sfxOnRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			sfxSelection = 1;
 			isMouseReleased = false;
 		}
 		else if (sfxOffRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			sfxSelection = 0;
 			isMouseReleased = false;
 		}
@@ -498,13 +498,13 @@ public class Settings : MonoBehaviour
 	{
 		if (tipsOnRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			tipsSelection = 1;
 			isMouseReleased = false;
 		}
 		else if (tipsOffRect.Contains(new Vector2(mx, my)) && isMouseReleased)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			tipsSelection = 0;
 			isMouseReleased = false;
 		}
@@ -538,11 +538,11 @@ public class Settings : MonoBehaviour
 		{
 			if (ScreenInfo.isIE8Win7)
 			{
-				DialogManager.getInstance().StartCoroutine_Auto(DialogManager.getInstance().showDialog(DialogManager.ALERT_IE8, isModal: true));
+				DialogManager.getInstance().StartCoroutine(DialogManager.getInstance().showDialog(DialogManager.ALERT_IE8, isModal: true));
 			}
 			else
 			{
-				MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+				MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 				fullScreenSelection = 1;
 				isMouseReleased = false;
 			}
@@ -551,11 +551,11 @@ public class Settings : MonoBehaviour
 		{
 			if (ScreenInfo.isIE8Win7)
 			{
-				DialogManager.getInstance().StartCoroutine_Auto(DialogManager.getInstance().showDialog(DialogManager.ALERT_IE8, isModal: true));
+				DialogManager.getInstance().StartCoroutine(DialogManager.getInstance().showDialog(DialogManager.ALERT_IE8, isModal: true));
 			}
 			else
 			{
-				MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+				MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 				fullScreenSelection = 0;
 				isMouseReleased = false;
 			}
@@ -576,7 +576,7 @@ public class Settings : MonoBehaviour
 		if (currentFullScreen != fullScreenSelection)
 		{
 			PlayerPrefs.SetInt("fullScreen", fullScreenSelection);
-			ScreenInfo.getInstance().StartCoroutine_Auto(ScreenInfo.getInstance().setFullScreen((fullScreenSelection != 0) ? true : false));
+			ScreenInfo.getInstance().StartCoroutine(ScreenInfo.getInstance().setFullScreen((fullScreenSelection != 0) ? true : false));
 		}
 		currentFullScreen = fullScreenSelection;
 	}

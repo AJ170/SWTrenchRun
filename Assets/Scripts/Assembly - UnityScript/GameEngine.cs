@@ -161,7 +161,7 @@ public class GameEngine : MonoBehaviour
 	{
 		if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex != ApplicationLevels.MAIN_MENU && UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex != ApplicationLevels.GAME_OVER)
 		{
-			StartCoroutine_Auto(checkLoad());
+			StartCoroutine(checkLoad());
 		}
 	}
 
@@ -197,7 +197,7 @@ public class GameEngine : MonoBehaviour
 		}
 		if (GameLevels.currentLevel != GameLevels.ESCAPE && GameLevels.currentLevel != GameLevels.DOG_FIGHT && GameLevels.currentLevel != GameLevels.DOG_FIGHT_ARCADE && GameLevels.currentLevel != GameLevels.HAN_SOLO_ARCADE)
 		{
-			SoundEngine.getInstance().StartCoroutine_Auto(SoundEngine.getInstance().loadObiWanVO());
+			SoundEngine.getInstance().StartCoroutine(SoundEngine.getInstance().loadObiWanVO());
 		}
 		finalizeStartGame();
 	}
@@ -255,7 +255,7 @@ public class GameEngine : MonoBehaviour
 		{
 			dfgm.startDogFightTimer();
 			xfc.setFlightControls(free: true);
-			dfgm.StartCoroutine_Auto(dfgm.playStartingDogFightGameAudio());
+			dfgm.StartCoroutine(dfgm.playStartingDogFightGameAudio());
 			Radar.getInstance().updateScreenRect();
 			Radar.canShowRadar = true;
 			if (ShipModes.shipMode == ShipModes.SHIP_DARTH_TIE || ShipModes.shipMode == ShipModes.SHIP_TIE_FIGHTER)
@@ -286,12 +286,12 @@ public class GameEngine : MonoBehaviour
 		{
 			xfc.setCockPitView(value: true);
 			xfc.lastCannon = 0;
-			xfc.StartCoroutine_Auto(xfc.setCurrentTurret(xfc.lastCannon));
-			SoundEngine.getInstance().StartCoroutine_Auto(SoundEngine.getInstance().playYouInKid());
+			xfc.StartCoroutine(xfc.setCurrentTurret(xfc.lastCannon));
+			SoundEngine.getInstance().StartCoroutine(SoundEngine.getInstance().playYouInKid());
 		}
 		else if (GameLevels.currentLevel == GameLevels.HAN_SOLO_ARCADE || GameLevels.currentLevel == GameLevels.HAN_SOLO)
 		{
-			xfc.StartCoroutine_Auto(xfc.setInTurretForHanSoloArcade());
+			xfc.StartCoroutine(xfc.setInTurretForHanSoloArcade());
 		}
 		else
 		{

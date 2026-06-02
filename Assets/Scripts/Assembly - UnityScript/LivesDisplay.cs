@@ -157,11 +157,11 @@ public class LivesDisplay : MonoBehaviour
 			doShow = value;
 			if (doShow)
 			{
-				StartCoroutine_Auto(show());
+				StartCoroutine(show());
 			}
 			else if (!doShow)
 			{
-				StartCoroutine_Auto(hide());
+				StartCoroutine(hide());
 			}
 		}
 	}

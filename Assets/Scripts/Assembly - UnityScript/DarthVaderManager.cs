@@ -203,7 +203,7 @@ public class DarthVaderManager : MonoBehaviour
 		if (sqrLen < targetArea && !inLock)
 		{
 			inLock = true;
-			StartCoroutine_Auto(stillInLockCheck());
+			StartCoroutine(stillInLockCheck());
 		}
 		else if (!(sqrLen < targetArea) && inLock)
 		{
@@ -245,7 +245,7 @@ public class DarthVaderManager : MonoBehaviour
 			if (!((float)trenchContainerCount < Mathf.Floor((float)sm.darthVaderChaseLevelSettings.levelDistance * 0.5f)))
 			{
 				playedForceIsStrong = true;
-				SoundEngine.getInstance().StartCoroutine_Auto(SoundEngine.getInstance().playTheForceIsStrongWithThisOne());
+				SoundEngine.getInstance().StartCoroutine(SoundEngine.getInstance().playTheForceIsStrongWithThisOne());
 			}
 		}
 	}
@@ -259,13 +259,13 @@ public class DarthVaderManager : MonoBehaviour
 			{
 				UIManager.getInstance().canToggleCockpit = false;
 				XWingFlightControls.getInstance().switchDarthVaderView(value: true);
-				StartCoroutine_Auto(finalizeShowCockpit());
+				StartCoroutine(finalizeShowCockpit());
 			}
 			else if (TrenchContainerSettings.currentSection == TrenchContainerSettings.HIDE_DARTH_VADER)
 			{
 				GameEngine.canUpdateDarthVader = false;
 				UIManager.getInstance().hideCockpit(UIManager.COCKPIT_DARTH);
-				StartCoroutine_Auto(finalizeHideCockpit());
+				StartCoroutine(finalizeHideCockpit());
 			}
 			isChangingLevels = false;
 		}

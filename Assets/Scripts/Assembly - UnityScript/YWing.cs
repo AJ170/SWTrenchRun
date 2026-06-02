@@ -59,7 +59,7 @@ public class YWing : MonoBehaviour
 		explosion = ExplosionManager.getInstance().getDetonator(0.7f);
 		explosion.transform.position = thisTransform.position;
 		YWingManager.getInstance().removeYWing(this);
-		renderer.enabled = false;
+		GetComponent<Renderer>().enabled = false;
 	}
 
 	public void Main()

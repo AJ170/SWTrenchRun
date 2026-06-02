@@ -199,7 +199,7 @@ public class ObstacleContainer
 
 	public void finalizeContainer()
 	{
-		nonShootablesContainer.AddComponent("CombineChildren");
+		nonShootablesContainer.AddComponent<CombineChildren>();
 		createCannons();
 		nonShootablesContainer.transform.parent = obstaclesParent.transform;
 		shootablesContainer.transform.parent = obstaclesParent.transform;

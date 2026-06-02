@@ -8,7 +8,7 @@ public class DetonatorFireball : DetonatorComponent
 
 	private float _baseDuration = 3f;
 
-	private Color _baseColor = _baseColor;
+	private Color _baseColor = Color.white;
 
 	private float _baseDamping = 0.1300004f;
 
@@ -74,7 +74,7 @@ public class DetonatorFireball : DetonatorComponent
 	public void BuildFireballA()
 	{
 		_fireballA = new GameObject("FireballA");
-		_fireballAEmitter = (DetonatorBurstEmitter)_fireballA.AddComponent("DetonatorBurstEmitter");
+		_fireballAEmitter = (DetonatorBurstEmitter)_fireballA.AddComponent<DetonatorBurstEmitter>();
 		_fireballA.transform.parent = base.transform;
 		_fireballAEmitter.material = fireballAMaterial;
 	}
@@ -112,7 +112,7 @@ public class DetonatorFireball : DetonatorComponent
 	public void BuildFireballB()
 	{
 		_fireballB = new GameObject("FireballB");
-		_fireballBEmitter = (DetonatorBurstEmitter)_fireballB.AddComponent("DetonatorBurstEmitter");
+		_fireballBEmitter = (DetonatorBurstEmitter)_fireballB.AddComponent<DetonatorBurstEmitter>();
 		_fireballB.transform.parent = base.transform;
 		_fireballBEmitter.material = fireballBMaterial;
 	}
@@ -150,7 +150,7 @@ public class DetonatorFireball : DetonatorComponent
 	public void BuildFireShadow()
 	{
 		_fireShadow = new GameObject("FireShadow");
-		_fireShadowEmitter = (DetonatorBurstEmitter)_fireShadow.AddComponent("DetonatorBurstEmitter");
+		_fireShadowEmitter = (DetonatorBurstEmitter)_fireShadow.AddComponent<DetonatorBurstEmitter>();
 		_fireShadow.transform.parent = base.transform;
 		_fireShadowEmitter.material = fireShadowMaterial;
 	}

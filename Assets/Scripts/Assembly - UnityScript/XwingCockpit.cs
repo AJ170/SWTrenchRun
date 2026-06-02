@@ -239,7 +239,7 @@ public class XwingCockpit : MonoBehaviour
 	{
 		if (ShipModes.shipMode == ShipModes.SHIP_DARTH_TIE)
 		{
-			CrosshairManager.getInstance().gameObject.renderer.enabled = true;
+			CrosshairManager.getInstance().gameObject.GetComponent<Renderer>().enabled = true;
 		}
 		UnityEngine.Debug.Log("HIDE CALLED IN XWING COCKPITS: " + (dashBoard == null) + ", falconDash? " + (falconDashBoard == null));
 		if ((bool)dashBoard)
@@ -258,7 +258,7 @@ public class XwingCockpit : MonoBehaviour
 	{
 		if (ShipModes.shipMode == ShipModes.SHIP_DARTH_TIE)
 		{
-			CrosshairManager.getInstance().gameObject.renderer.enabled = false;
+			CrosshairManager.getInstance().gameObject.GetComponent<Renderer>().enabled = false;
 		}
 		if (!xfc.turretMode)
 		{

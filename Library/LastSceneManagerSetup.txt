@@ -1,0 +1,4 @@
+sceneSetups:
+- path: Assets/1_Scenes/TrenchScene.unity
+  isLoaded: 1
+  isActive: 1

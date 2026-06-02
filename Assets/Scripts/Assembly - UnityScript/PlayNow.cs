@@ -650,7 +650,7 @@ public class PlayNow : MonoBehaviour
 		level = levelTR;
 		maxLevelToShow = level;
 		shipMode = ShipModes.SHIP_XWING;
-		StartCoroutine_Auto(loadImages());
+		StartCoroutine(loadImages());
 		UnityEngine.Debug.Log("--------------- Playnow: " + levelTR + ", " + levelDF);
 	}
 
@@ -760,7 +760,7 @@ public class PlayNow : MonoBehaviour
 		{
 			UnityEngine.Debug.Log("click easy");
 			difficultySelection = DifficultySettings.EASY;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			resetSelectedMissions();
 			selectedMissionLevel = 0;
 			isEscapeSelected = true;
@@ -769,7 +769,7 @@ public class PlayNow : MonoBehaviour
 		{
 			UnityEngine.Debug.Log("click medium");
 			difficultySelection = DifficultySettings.MEDIUM;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			resetSelectedMissions();
 			selectedMissionLevel = 0;
 			isEscapeSelected = true;
@@ -778,7 +778,7 @@ public class PlayNow : MonoBehaviour
 		{
 			UnityEngine.Debug.Log("click hard");
 			difficultySelection = DifficultySettings.HARD;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			resetSelectedMissions();
 			selectedMissionLevel = 0;
 			isEscapeSelected = true;
@@ -787,7 +787,7 @@ public class PlayNow : MonoBehaviour
 		{
 			UnityEngine.Debug.Log("click jedi");
 			difficultySelection = DifficultySettings.JEDI;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			resetSelectedMissions();
 			selectedMissionLevel = 0;
 			isEscapeSelected = true;
@@ -847,7 +847,7 @@ public class PlayNow : MonoBehaviour
 			resetSelectedMissions();
 			isEscapeSelected = true;
 			selectedMissionLevel = GameLevels.ESCAPE;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 		}
 		else if (dog_fightRect.Contains(new Vector2(mx, my)) && level >= 0)
 		{
@@ -855,7 +855,7 @@ public class PlayNow : MonoBehaviour
 			resetSelectedMissions();
 			isDogFightSelected = true;
 			selectedMissionLevel = GameLevels.DOG_FIGHT;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 		}
 		else if (cannonsRect.Contains(new Vector2(mx, my)) && level >= 1)
 		{
@@ -863,7 +863,7 @@ public class PlayNow : MonoBehaviour
 			resetSelectedMissions();
 			isCannonsSelected = true;
 			selectedMissionLevel = GameLevels.CANNONS;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 		}
 		else if (obstaclesRect.Contains(new Vector2(mx, my)) && level >= 2)
 		{
@@ -871,7 +871,7 @@ public class PlayNow : MonoBehaviour
 			resetSelectedMissions();
 			isObstaclesSelected = true;
 			selectedMissionLevel = GameLevels.OBSTACLES;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 		}
 		else if (hanRect.Contains(new Vector2(mx, my)) && level >= 3)
 		{
@@ -879,7 +879,7 @@ public class PlayNow : MonoBehaviour
 			resetSelectedMissions();
 			isHanSelected = true;
 			selectedMissionLevel = GameLevels.HAN_SOLO;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 		}
 		else if (darthRect.Contains(new Vector2(mx, my)) && level >= 4)
 		{
@@ -887,7 +887,7 @@ public class PlayNow : MonoBehaviour
 			resetSelectedMissions();
 			isDarthSelected = true;
 			selectedMissionLevel = GameLevels.DARTH_VADER_CHASE;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 		}
 		else if (exhaust_portRect.Contains(new Vector2(mx, my)) && level >= 5)
 		{
@@ -895,7 +895,7 @@ public class PlayNow : MonoBehaviour
 			resetSelectedMissions();
 			isExhaustSelected = true;
 			selectedMissionLevel = GameLevels.EXHAUST_PORT;
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 		}
 	}
 
@@ -1008,9 +1008,9 @@ public class PlayNow : MonoBehaviour
 		GUI.DrawTexture(exhaust_portRect, exhaustImage);
 		if (missionPlayBtnRect.Contains(new Vector2(mx, my)) && isMouseDown)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			DataManager.setStartingLevel(selectedMissionLevel);
-			StartCoroutine_Auto(hide());
+			StartCoroutine(hide());
 			MainMenu.getInstance().startGamePlay();
 		}
 	}
@@ -1028,7 +1028,7 @@ public class PlayNow : MonoBehaviour
 		GUI.DrawTexture(pickYourShipRect, pickShip_img);
 		if (tfa_selectedRect.Contains(new Vector2(mx, my)) && isMouseDown)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			resetSelectedShip();
 			shipMode = ShipModes.SHIP_XWING;
 			isXwingSelected = true;
@@ -1036,7 +1036,7 @@ public class PlayNow : MonoBehaviour
 		}
 		else if (dfa_selectedRect.Contains(new Vector2(mx, my)) && isMouseDown)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			resetSelectedShip();
 			shipMode = ShipModes.SHIP_XWING;
 			isXwingSelected = true;
@@ -1044,7 +1044,7 @@ public class PlayNow : MonoBehaviour
 		}
 		else if (hsa_selectedRect.Contains(new Vector2(mx, my)) && isMouseDown)
 		{
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			resetSelectedShip();
 			shipMode = ShipModes.SHIP_FALCON;
 			isFalconSelected = true;
@@ -1105,7 +1105,7 @@ public class PlayNow : MonoBehaviour
 			GUI.Label(new Rect(446 + 113 + leftSliderBuffer, 295 + topSliderBuffer, 60f, 24f), level.ToString());
 			if (arcadePlayBtnRect.Contains(new Vector2(mx, my)) && isMouseDown)
 			{
-				MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+				MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 				switch (selectedMode)
 				{
 				case 0:
@@ -1130,7 +1130,7 @@ public class PlayNow : MonoBehaviour
 				{
 					DataManager.setStartingHanSoloArcadeSubLevel(level);
 				}
-				StartCoroutine_Auto(hide());
+				StartCoroutine(hide());
 				MainMenu.getInstance().startGamePlay();
 			}
 		}
@@ -1141,35 +1141,35 @@ public class PlayNow : MonoBehaviour
 		if (xwingShipRect.Contains(new Vector2(mx, my)) && isMouseDown && (selectedMode == 0 || selectedMode == 1))
 		{
 			resetSelectedShip();
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			shipMode = ShipModes.SHIP_XWING;
 			isXwingSelected = true;
 		}
 		else if (darthShipRect.Contains(new Vector2(mx, my)) && isMouseDown && selectedMode == 1)
 		{
 			resetSelectedShip();
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			shipMode = ShipModes.SHIP_DARTH_TIE;
 			isDarthTieSelected = true;
 		}
 		else if (ywingShipRect.Contains(new Vector2(mx, my)) && isMouseDown && (selectedMode == 0 || selectedMode == 1))
 		{
 			resetSelectedShip();
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			shipMode = ShipModes.SHIP_YWING;
 			isYwingSelected = true;
 		}
 		else if (tieShipRect.Contains(new Vector2(mx, my)) && isMouseDown && selectedMode == 1)
 		{
 			resetSelectedShip();
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			shipMode = ShipModes.SHIP_TIE_FIGHTER;
 			isTieSelected = true;
 		}
 		else if (falconShipRect.Contains(new Vector2(mx, my)) && isMouseDown)
 		{
 			resetSelectedShip();
-			MainMenu.getInstance().StartCoroutine_Auto(MainMenu.getInstance().playUIButton());
+			MainMenu.getInstance().StartCoroutine(MainMenu.getInstance().playUIButton());
 			shipMode = ShipModes.SHIP_FALCON;
 			isFalconSelected = true;
 		}

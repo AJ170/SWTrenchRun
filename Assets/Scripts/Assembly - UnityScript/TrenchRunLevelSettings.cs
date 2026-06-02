@@ -29,7 +29,7 @@ public class TrenchRunLevelSettings
 		return _instance;
 	}
 
-	public void Main()
+	public virtual void Main()
 	{
 	}
 }

@@ -8,7 +8,7 @@ public class DetonatorShockwave : DetonatorComponent
 
 	private float _baseDuration = 0.25f;
 
-	private Vector3 _baseVelocity = _baseVelocity;
+	private Vector3 _baseVelocity = Vector3.zero;
 
 	private Color _baseColor = Color.white;
 
@@ -39,7 +39,7 @@ public class DetonatorShockwave : DetonatorComponent
 	public void BuildShockwave()
 	{
 		_shockwave = new GameObject("Shockwave");
-		_shockwaveEmitter = (DetonatorBurstEmitter)_shockwave.AddComponent("DetonatorBurstEmitter");
+		_shockwaveEmitter = (DetonatorBurstEmitter)_shockwave.AddComponent<DetonatorBurstEmitter>();
 		_shockwave.transform.parent = base.transform;
 		_shockwave.transform.localPosition = localPosition;
 		_shockwaveEmitter.material = shockwaveMaterial;

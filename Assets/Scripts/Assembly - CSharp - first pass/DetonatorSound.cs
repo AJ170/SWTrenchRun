@@ -26,7 +26,7 @@ public class DetonatorSound : DetonatorComponent
 
 	public override void Init()
 	{
-		_soundComponent = (AudioSource)base.gameObject.AddComponent("AudioSource");
+		_soundComponent = (AudioSource)base.gameObject.AddComponent<AudioSource>();
 	}
 
 	private void Update()
@@ -54,9 +54,9 @@ public class DetonatorSound : DetonatorComponent
 		}
 		if (_explodeDelay <= 0f)
 		{
-			_soundComponent.minVolume = minVolume;
-			_soundComponent.maxVolume = maxVolume;
-			_soundComponent.rolloffFactor = rolloffFactor;
+			_soundComponent.minDistance = minVolume;
+			_soundComponent.maxDistance = maxVolume;
+			_soundComponent.rolloffMode = AudioRolloffMode.Logarithmic;
 			if (Vector3.Distance(Camera.main.transform.position, base.transform.position) < distanceThreshold)
 			{
 				_idx = (int)(Random.value * (float)nearSounds.Length);

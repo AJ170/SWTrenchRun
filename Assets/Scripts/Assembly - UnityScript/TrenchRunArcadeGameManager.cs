@@ -83,7 +83,7 @@ public class TrenchRunArcadeGameManager : MonoBehaviour
 			tfm = TieFlightManager.getInstance();
 			YWingManager.getInstance().enableYWings();
 			HanSoloGameManager.gameMode = HanSoloGameManager.GAME_MODE_CANNONS;
-			TieFlightManager.getInstance().StartCoroutine_Auto(TieFlightManager.getInstance().startTrickleFactory());
+			TieFlightManager.getInstance().StartCoroutine(TieFlightManager.getInstance().startTrickleFactory());
 			updateMultipliersInArcadeLevel();
 			tiesDestroyed = 0;
 			finalizeLeadDetection();
@@ -107,7 +107,7 @@ public class TrenchRunArcadeGameManager : MonoBehaviour
 
 	private void finalizeLeadDetection()
 	{
-		LeadDetection.instance.StartCoroutine_Auto(LeadDetection.instance.updateTieSpeed());
+		LeadDetection.instance.StartCoroutine(LeadDetection.instance.updateTieSpeed());
 	}
 
 	private IEnumerator cleanupTFM()

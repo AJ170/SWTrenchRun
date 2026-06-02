@@ -272,7 +272,7 @@ public class MainMenu : MonoBehaviour
 
 	public void Start()
 	{
-		StartCoroutine_Auto(checkLoad());
+		StartCoroutine(checkLoad());
 	}
 
 	public IEnumerator checkLoad()
@@ -290,12 +290,12 @@ public class MainMenu : MonoBehaviour
 			PANEL_ON_START = string.Empty;
 			if (PlayerPrefs.GetInt("music") == 1)
 			{
-				StartCoroutine_Auto(playOneSong());
+				StartCoroutine(playOneSong());
 			}
 		}
 		else
 		{
-			gameDemoVideo.StartCoroutine_Auto(gameDemoVideo.StartVideo());
+			gameDemoVideo.StartCoroutine(gameDemoVideo.StartVideo());
 		}
 		settingsPanel.init();
 	}
@@ -314,11 +314,11 @@ public class MainMenu : MonoBehaviour
 		if (!gameDemoVideo.didCancel)
 		{
 			gameDemoVideo.didCancel = true;
-			background.StartCoroutine_Auto(background.show());
+			background.StartCoroutine(background.show());
 		}
 		if (!overlay.showing)
 		{
-			overlay.StartCoroutine_Auto(overlay.show());
+			overlay.StartCoroutine(overlay.show());
 		}
 		if (CURRENT_PANEL.Length > 0)
 		{
@@ -352,27 +352,27 @@ public class MainMenu : MonoBehaviour
 	{
 		if (panel == PANEL_PLAY_NOW)
 		{
-			playNowPanel.StartCoroutine_Auto(playNowPanel.show());
+			playNowPanel.StartCoroutine(playNowPanel.show());
 		}
 		else if (panel == PANEL_INSTRUCTIONS)
 		{
-			instructionsPanel.StartCoroutine_Auto(instructionsPanel.show());
+			instructionsPanel.StartCoroutine(instructionsPanel.show());
 		}
 		else if (panel == PANEL_SETTINGS)
 		{
-			settingsPanel.StartCoroutine_Auto(settingsPanel.show());
+			settingsPanel.StartCoroutine(settingsPanel.show());
 		}
 		else if (panel == PANEL_IPHONE)
 		{
-			iphonePanel.StartCoroutine_Auto(iphonePanel.show());
+			iphonePanel.StartCoroutine(iphonePanel.show());
 		}
 		else if (panel == PANEL_LEADERBOARD)
 		{
-			leaderboardPanel.StartCoroutine_Auto(leaderboardPanel.show());
+			leaderboardPanel.StartCoroutine(leaderboardPanel.show());
 		}
 		else if (panel == PANEL_CREDITS)
 		{
-			credits.StartCoroutine_Auto(credits.show());
+			credits.StartCoroutine(credits.show());
 		}
 	}
 
@@ -380,27 +380,27 @@ public class MainMenu : MonoBehaviour
 	{
 		if (panel == PANEL_PLAY_NOW)
 		{
-			playNowPanel.StartCoroutine_Auto(playNowPanel.hide());
+			playNowPanel.StartCoroutine(playNowPanel.hide());
 		}
 		else if (panel == PANEL_INSTRUCTIONS)
 		{
-			instructionsPanel.StartCoroutine_Auto(instructionsPanel.hide());
+			instructionsPanel.StartCoroutine(instructionsPanel.hide());
 		}
 		else if (panel == PANEL_SETTINGS)
 		{
-			settingsPanel.StartCoroutine_Auto(settingsPanel.hide());
+			settingsPanel.StartCoroutine(settingsPanel.hide());
 		}
 		else if (panel == PANEL_IPHONE)
 		{
-			iphonePanel.StartCoroutine_Auto(iphonePanel.hide());
+			iphonePanel.StartCoroutine(iphonePanel.hide());
 		}
 		else if (panel == PANEL_LEADERBOARD)
 		{
-			leaderboardPanel.StartCoroutine_Auto(leaderboardPanel.hide());
+			leaderboardPanel.StartCoroutine(leaderboardPanel.hide());
 		}
 		else if (panel == PANEL_CREDITS)
 		{
-			credits.StartCoroutine_Auto(credits.hide());
+			credits.StartCoroutine(credits.hide());
 		}
 	}
 
@@ -415,8 +415,8 @@ public class MainMenu : MonoBehaviour
 			UnityEngine.Debug.Log("MAIN MENU: difficulty: " + SettingsDelegate.difficulty + ", startingLevel: " + SettingsDelegate.gameLevel + ", Scene to load: " + scene);
 			doFadeOut = true;
 			isLoadingLevel = false;
-			background.StartCoroutine_Auto(background.hide());
-			overlay.StartCoroutine_Auto(overlay.hide());
+			background.StartCoroutine(background.hide());
+			overlay.StartCoroutine(overlay.hide());
 		}
 	}
 
@@ -426,7 +426,7 @@ public class MainMenu : MonoBehaviour
 		{
 			UnityEngine.Debug.Log("**************** loadNextScene: " + isLoadingLevel);
 			isLoadingLevel = true;
-			StartCoroutine_Auto(preloadLevel(scene));
+			StartCoroutine(preloadLevel(scene));
 		}
 	}
 
@@ -510,7 +510,7 @@ public class MainMenu : MonoBehaviour
 				{
 					isMouseReleased = false;
 					loadNewPanel(PANEL_INSTRUCTIONS);
-					StartCoroutine_Auto(playUIButton());
+					StartCoroutine(playUIButton());
 					instructionsDown.enabled = false;
 					instructionsUp.enabled = true;
 				}
@@ -529,7 +529,7 @@ public class MainMenu : MonoBehaviour
 					isMouseReleased = false;
 					Leaderboard.currentView = Leaderboard.VIEW_LEADERBOARD_MISSION;
 					loadNewPanel(PANEL_LEADERBOARD);
-					StartCoroutine_Auto(playUIButton());
+					StartCoroutine(playUIButton());
 					leaderboardDown.enabled = false;
 					leaderboardUp.enabled = true;
 				}
@@ -547,7 +547,7 @@ public class MainMenu : MonoBehaviour
 				{
 					isMouseReleased = false;
 					loadNewPanel(PANEL_PLAY_NOW);
-					StartCoroutine_Auto(playUIButton());
+					StartCoroutine(playUIButton());
 					playNowDown.enabled = false;
 					playNowUp.enabled = true;
 				}
@@ -565,7 +565,7 @@ public class MainMenu : MonoBehaviour
 				{
 					isMouseReleased = false;
 					loadNewPanel(PANEL_IPHONE);
-					StartCoroutine_Auto(playUIButton());
+					StartCoroutine(playUIButton());
 					PlayerPrefs.SetInt("fullScreen", 0);
 					Settings.getInstance().updateFullScreenSelection(0);
 					iPhoneDown.enabled = false;
@@ -585,7 +585,7 @@ public class MainMenu : MonoBehaviour
 				{
 					isMouseReleased = false;
 					loadNewPanel(PANEL_SETTINGS);
-					StartCoroutine_Auto(playUIButton());
+					StartCoroutine(playUIButton());
 					settingsDown.enabled = false;
 					settingsUp.enabled = true;
 				}
@@ -601,7 +601,7 @@ public class MainMenu : MonoBehaviour
 				UnityEngine.Debug.Log("CREDITS CLICKED");
 				isMouseReleased = false;
 				loadNewPanel(PANEL_CREDITS);
-				StartCoroutine_Auto(playUIButton());
+				StartCoroutine(playUIButton());
 			}
 			isMouseReleased = false;
 		}

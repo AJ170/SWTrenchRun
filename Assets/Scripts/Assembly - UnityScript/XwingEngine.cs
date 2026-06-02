@@ -53,7 +53,7 @@ public class XwingEngine : MonoBehaviour
 	public void Start()
 	{
 		clr = mat.GetColor("_TintColor");
-		StartCoroutine_Auto(init());
+		StartCoroutine(init());
 	}
 
 	private IEnumerator init()

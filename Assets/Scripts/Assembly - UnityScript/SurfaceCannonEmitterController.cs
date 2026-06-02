@@ -135,7 +135,7 @@ public class SurfaceCannonEmitterController : MonoBehaviour
 		tras = TrenchRunArcadeSettings.getInstance();
 		scoreManager = ScoreManager.getInstance();
 		setFiringRange();
-		StartCoroutine_Auto(loadSurfaceCannonSound());
+		StartCoroutine(loadSurfaceCannonSound());
 	}
 
 	public IEnumerator loadSurfaceCannonSound()
@@ -228,7 +228,7 @@ public class SurfaceCannonEmitterController : MonoBehaviour
 				cannon.hasBeenCounted = true;
 				scoreManager.addCannonToTotal();
 			}
-			StartCoroutine_Auto(handleFireCannons(other, cannon));
+			StartCoroutine(handleFireCannons(other, cannon));
 		}
 	}
 
@@ -244,7 +244,7 @@ public class SurfaceCannonEmitterController : MonoBehaviour
 
 	private void fireCannons(Collider other, Cannon cannon, bool secondShot)
 	{
-		cannon.StartCoroutine_Auto(cannon.showLight());
+		cannon.StartCoroutine(cannon.showLight());
 		thisTransform.LookAt(xwingTransform);
 		pos = other.gameObject.transform.position;
 		pos.y += 10f;
@@ -256,7 +256,7 @@ public class SurfaceCannonEmitterController : MonoBehaviour
 			emitter.Emit(2);
 			if (!SoundEngine.isMuted)
 			{
-				StartCoroutine_Auto(fireLaserAudio());
+				StartCoroutine(fireLaserAudio());
 			}
 			if (firedCount % firingCount == 0)
 			{

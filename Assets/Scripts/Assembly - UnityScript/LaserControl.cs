@@ -113,7 +113,7 @@ public class LaserControl : MonoBehaviour
 
 	public void Start()
 	{
-		thisRenderer = transform.renderer;
+		thisRenderer = transform.GetComponent<Renderer>();
 		thisTransform = transform;
 		resetLaser();
 		initLightColor();

@@ -14,7 +14,7 @@ public class MissileLauncher : MonoBehaviour
 			Vector3 position = new Vector3(0f, 0.2f * -1f, 1f) * 10f;
 			position = transform.TransformPoint(position);
 			GameObject gameObject = UnityEngine.Object.Instantiate(missile, position, transform.rotation) as GameObject;
-			Physics.IgnoreCollision((Collider)RuntimeServices.Coerce(gameObject.collider, typeof(Collider)), (Collider)RuntimeServices.Coerce(collider, typeof(Collider)));
+			Physics.IgnoreCollision((Collider)RuntimeServices.Coerce(gameObject.GetComponent<Collider>(), typeof(Collider)), (Collider)RuntimeServices.Coerce(GetComponent<Collider>(), typeof(Collider)));
 		}
 	}
 

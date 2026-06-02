@@ -128,7 +128,7 @@ public class ScoreManager : MonoBehaviour
 	public void Start()
 	{
 		xm = XwingManager.getInstance();
-		xfcRigidbody = XWingFlightControls.getInstance().gameObject.rigidbody;
+		xfcRigidbody = XWingFlightControls.getInstance().gameObject.GetComponent<Rigidbody>();
 		resetShots();
 		resetLastScores();
 	}
@@ -496,7 +496,7 @@ public class ScoreManager : MonoBehaviour
 	public void resetTimer()
 	{
 		startTime = Time.time;
-		StartCoroutine_Auto(setTargetTime());
+		StartCoroutine(setTargetTime());
 	}
 
 	public float getTimeLeft()

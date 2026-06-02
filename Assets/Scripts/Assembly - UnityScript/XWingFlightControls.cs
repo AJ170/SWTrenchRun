@@ -436,7 +436,7 @@ public class XWingFlightControls : MonoBehaviour
 		{
 			darthPositionSensitivity = dvcs.darthPositionSensitivity;
 		}
-		thisRigidbody = rigidbody;
+		thisRigidbody = GetComponent<Rigidbody>();
 		thisTransform = transform;
 		cameraTransform = mainCamera.transform;
 		if (GameLevels.currentLevel != GameLevels.ESCAPE && GameLevels.currentLevel != GameLevels.DOG_FIGHT && GameLevels.currentLevel != GameLevels.DOG_FIGHT_ARCADE)
@@ -776,7 +776,7 @@ public class XWingFlightControls : MonoBehaviour
 		{
 			UnityEngine.Debug.Log("Turret Mode? " + turretMode);
 			UnityEngine.Debug.Log("Should switch to turret: " + lastCannon);
-			StartCoroutine_Auto(setCurrentTurret(lastCannon));
+			StartCoroutine(setCurrentTurret(lastCannon));
 			originalXLMPos = xwingLaserManager.transform.localPosition;
 			xwingLaserManager.transform.parent = mainCamera.transform;
 			crosshairs.transform.parent = mainCamera.transform;
@@ -862,12 +862,12 @@ public class XWingFlightControls : MonoBehaviour
 		{
 			if (!inTransition && !turretMode && !enteredHanSoloViaGameEngine)
 			{
-				StartCoroutine_Auto(transitionHanSolo());
+				StartCoroutine(transitionHanSolo());
 			}
 		}
 		else if (TrenchContainerSettings.currentSection == TrenchContainerSettings.HAN_SOLO_EXIT_TURRET)
 		{
-			StartCoroutine_Auto(transitionHanSolo());
+			StartCoroutine(transitionHanSolo());
 		}
 	}
 
@@ -1064,7 +1064,7 @@ public class XWingFlightControls : MonoBehaviour
 			if (euler.y > 115f && GameEngine.GAME_STATE == GameEngine.GAME_STATE_IS_PLAYING)
 			{
 				LaserManager.exhaustPortBonus = LaserManager.torpedoShotDistance * 10f;
-				GameEngine.getInstance().StartCoroutine_Auto(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: true));
+				GameEngine.getInstance().StartCoroutine(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: true));
 			}
 			exhaustPortFollow = true;
 			euler.y *= 1.075f;
@@ -1121,7 +1121,7 @@ public class XWingFlightControls : MonoBehaviour
 
 	public void updateVelocity()
 	{
-		currentVelocity = rigidbody.velocity.magnitude / 0.325f;
+		currentVelocity = GetComponent<Rigidbody>().velocity.magnitude / 0.325f;
 		changeVelocity = currentVelocity;
 		if (GameLevels.currentLevel == GameLevels.ESCAPE)
 		{
@@ -1210,7 +1210,7 @@ public class XWingFlightControls : MonoBehaviour
 					}
 					else
 					{
-						cockpitCamera = GameObject.Find("CockpitCamera").camera;
+						cockpitCamera = GameObject.Find("CockpitCamera").GetComponent<Camera>();
 						cockpitCameraTransform = cockpitCamera.transform;
 					}
 				}

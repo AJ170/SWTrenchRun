@@ -157,7 +157,7 @@ public class DogFightGameManager : MonoBehaviour
 
 	private void finalizeLeadDetection()
 	{
-		LeadDetection.instance.StartCoroutine_Auto(LeadDetection.instance.updateTieSpeed());
+		LeadDetection.instance.StartCoroutine(LeadDetection.instance.updateTieSpeed());
 	}
 
 	public void startDogFightTimer()
@@ -184,17 +184,17 @@ public class DogFightGameManager : MonoBehaviour
 			UnityEngine.Debug.Log("***************** ESCAPE LEVEL COMPLETE");
 			SettingsService.getInstance().updateLevelAndScore(isSubLevelUpdate: true, didQuit: false);
 			DataManager.updateMissionlevelComplete(GameLevels.ESCAPE);
-			StartCoroutine_Auto(handleEscapeMissionComplete(level));
+			StartCoroutine(handleEscapeMissionComplete(level));
 		}
 		else if (GameLevels.currentLevel == GameLevels.DOG_FIGHT)
 		{
 			SettingsService.getInstance().updateLevelAndScore(isSubLevelUpdate: true, didQuit: false);
 			DataManager.updateMissionlevelComplete(GameLevels.DOG_FIGHT);
-			StartCoroutine_Auto(handleDogFightMissionComplete(level));
+			StartCoroutine(handleDogFightMissionComplete(level));
 		}
 		if (GameLevels.currentLevel == GameLevels.DOG_FIGHT_ARCADE)
 		{
-			StartCoroutine_Auto(switchArcadeLevels());
+			StartCoroutine(switchArcadeLevels());
 		}
 	}
 
@@ -224,7 +224,7 @@ public class DogFightGameManager : MonoBehaviour
 		XWingFlightControls.getInstance().cameraFollowDistance = sm.xwingSettings.cameraChaseDistance;
 		XWingFlightControls.getInstance().cockpitChaseDistance = sm.xwingSettings.cockpitChaseDistance;
 		XWingFlightControls.getInstance().darthVaderDistance = sm.xwingSettings.darthChaseDistance;
-		LeadDetection.instance.StartCoroutine_Auto(LeadDetection.instance.updateTieSpeed());
+		LeadDetection.instance.StartCoroutine(LeadDetection.instance.updateTieSpeed());
 	}
 
 	public void updateMultipliersInArcadeLevel()
@@ -295,14 +295,14 @@ public class DogFightGameManager : MonoBehaviour
 					GameEngine.GAME_STATE = GameEngine.GAME_STATE_SWITCHING_SCENES;
 					isTimeUp = true;
 					UnityEngine.Debug.Log("GameOver for dog fight");
-					GameEngine.getInstance().StartCoroutine_Auto(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
+					GameEngine.getInstance().StartCoroutine(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
 				}
 				else if (GameLevels.currentLevel == GameLevels.DOG_FIGHT_ARCADE)
 				{
 					GameEngine.GAME_STATE = GameEngine.GAME_STATE_SWITCHING_SCENES;
 					isTimeUp = true;
 					UnityEngine.Debug.Log("GameOver for dog fight arcade");
-					GameEngine.getInstance().StartCoroutine_Auto(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
+					GameEngine.getInstance().StartCoroutine(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
 				}
 			}
 		}

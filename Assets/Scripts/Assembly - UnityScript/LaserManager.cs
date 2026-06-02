@@ -345,7 +345,7 @@ public class LaserManager : MonoBehaviour
 		sfx = SoundEngine.getInstance();
 		sm = ScoreManager.getInstance();
 		xfc = XWingFlightControls.getInstance();
-		StartCoroutine_Auto(monitorCannons());
+		StartCoroutine(monitorCannons());
 	}
 
 	public void updateLaserMode(string mode)
@@ -421,19 +421,19 @@ public class LaserManager : MonoBehaviour
 				switch (currentLaser)
 				{
 				case 0:
-					laserTL.StartCoroutine_Auto(laserTL.showLaser());
+					laserTL.StartCoroutine(laserTL.showLaser());
 					emitterTransform.localPosition = emitterLocationTLTransform.localPosition;
 					break;
 				case 1:
-					laserBR.StartCoroutine_Auto(laserBR.showLaser());
+					laserBR.StartCoroutine(laserBR.showLaser());
 					emitterTransform.localPosition = emitterLocationBRTransform.localPosition;
 					break;
 				case 2:
-					laserBL.StartCoroutine_Auto(laserBL.showLaser());
+					laserBL.StartCoroutine(laserBL.showLaser());
 					emitterTransform.localPosition = emitterLocationBLTransform.localPosition;
 					break;
 				case 3:
-					laserTR.StartCoroutine_Auto(laserTR.showLaser());
+					laserTR.StartCoroutine(laserTR.showLaser());
 					emitterTransform.localPosition = emitterLocationTRTransform.localPosition;
 					break;
 				}
@@ -481,11 +481,11 @@ public class LaserManager : MonoBehaviour
 				switch (currentLaser)
 				{
 				case 0:
-					darthLaserBL.StartCoroutine_Auto(darthLaserBL.showLaser());
+					darthLaserBL.StartCoroutine(darthLaserBL.showLaser());
 					emitterTransform.localPosition = darthEmitterLocationBLTransform.localPosition;
 					break;
 				case 1:
-					darthLaserBR.StartCoroutine_Auto(darthLaserBR.showLaser());
+					darthLaserBR.StartCoroutine(darthLaserBR.showLaser());
 					emitterTransform.localPosition = darthEmitterLocationBRTransform.localPosition;
 					break;
 				}
@@ -495,11 +495,11 @@ public class LaserManager : MonoBehaviour
 				switch (currentLaser)
 				{
 				case 0:
-					YWingLaserTL.StartCoroutine_Auto(YWingLaserTL.showLaser());
+					YWingLaserTL.StartCoroutine(YWingLaserTL.showLaser());
 					emitterTransform.localPosition = ywingEmmitterLocationTLTransform.localPosition;
 					break;
 				case 1:
-					YWingLaserTR.StartCoroutine_Auto(YWingLaserTR.showLaser());
+					YWingLaserTR.StartCoroutine(YWingLaserTR.showLaser());
 					emitterTransform.localPosition = ywingEmmitterLocationTRTransform.localPosition;
 					break;
 				}
@@ -568,11 +568,11 @@ public class LaserManager : MonoBehaviour
 		}
 		if (falconShotCount % 2 != 0)
 		{
-			fLaserL.StartCoroutine_Auto(fLaserL.showLaser());
+			fLaserL.StartCoroutine(fLaserL.showLaser());
 		}
 		else
 		{
-			fLaserR.StartCoroutine_Auto(fLaserR.showLaser());
+			fLaserR.StartCoroutine(fLaserR.showLaser());
 		}
 		if (GameLevels.currentLevel == GameLevels.TRENCH_RUN_ARCADE || GameLevels.currentLevel == GameLevels.HAN_SOLO || GameLevels.currentLevel == GameLevels.HAN_SOLO_ARCADE || GameLevels.currentLevel == GameLevels.ESCAPE)
 		{
@@ -625,12 +625,12 @@ public class LaserManager : MonoBehaviour
 		else if (a == "CannonsContainer")
 		{
 			sm.updateShotsHit();
-			StartCoroutine_Auto(increaseCannonHitCount(rch.collider.gameObject.GetComponent("Cannon") as Cannon));
+			StartCoroutine(increaseCannonHitCount(rch.collider.gameObject.GetComponent("Cannon") as Cannon));
 		}
 		else if (a == "Obstacle_2(Clone)")
 		{
 			sm.updateShotsHit();
-			StartCoroutine_Auto(increaseObstacleHitCount(rch.collider.gameObject.GetComponent("Obstacle") as Obstacle));
+			StartCoroutine(increaseObstacleHitCount(rch.collider.gameObject.GetComponent("Obstacle") as Obstacle));
 		}
 		else if (name.IndexOf("tieFighter") > -1)
 		{
@@ -655,7 +655,7 @@ public class LaserManager : MonoBehaviour
 	{
 		if (!ExhaustPort.didHitExhaustPort)
 		{
-			UIManager.getInstance().StartCoroutine_Auto(UIManager.getInstance().showExhaustPortTip());
+			UIManager.getInstance().StartCoroutine(UIManager.getInstance().showExhaustPortTip());
 			ExhaustPort.didHitExhaustPort = true;
 			XWingFlightControls.getInstance().maxXAxis = 1000f;
 			XWingFlightControls.getInstance().xMoveSensitivity = XWingFlightControls.getInstance().xMoveSensitivity * 1.5f;
@@ -663,7 +663,7 @@ public class LaserManager : MonoBehaviour
 			float z = position.z;
 			Vector3 position2 = XWingFlightControls.getInstance().transform.position;
 			torpedoShotDistance = z - position2.z;
-			StartCoroutine_Auto(finalizeHitExhaustPort());
+			StartCoroutine(finalizeHitExhaustPort());
 		}
 	}
 
@@ -677,7 +677,7 @@ public class LaserManager : MonoBehaviour
 		ywing.updateHitCount();
 		if (YWingManager.getInstance().ywings.length == 0)
 		{
-			GameEngine.getInstance().StartCoroutine_Auto(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
+			GameEngine.getInstance().StartCoroutine(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
 		}
 	}
 

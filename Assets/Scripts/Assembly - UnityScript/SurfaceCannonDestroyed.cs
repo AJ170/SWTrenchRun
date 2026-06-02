@@ -27,7 +27,7 @@ public class SurfaceCannonDestroyed : MonoBehaviour
 
 	public void Start()
 	{
-		StartCoroutine_Auto(destroyLater());
+		StartCoroutine(destroyLater());
 	}
 
 	private IEnumerator destroyLater()

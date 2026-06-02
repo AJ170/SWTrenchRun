@@ -62,7 +62,7 @@ public class JSonTest : MonoBehaviour, IEvaluationDomainProvider
 	{
 		if (GUI.Button(new Rect(5f, 5f, 100f, 25f), "get data"))
 		{
-			StartCoroutine_Auto(getData());
+			StartCoroutine(getData());
 		}
 	}
 
@@ -104,7 +104,7 @@ public class JSonTest : MonoBehaviour, IEvaluationDomainProvider
 	{
 	}
 
-	public override EvaluationDomain GetEvaluationDomain()
+	public EvaluationDomain GetEvaluationDomain()
 	{
 		if (_domain468 == null)
 		{
@@ -113,7 +113,7 @@ public class JSonTest : MonoBehaviour, IEvaluationDomainProvider
 		return _domain468;
 	}
 
-	public override string[] GetImports()
+	public string[] GetImports()
 	{
 		return new string[2]
 		{

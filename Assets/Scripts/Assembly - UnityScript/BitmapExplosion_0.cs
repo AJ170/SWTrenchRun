@@ -31,7 +31,7 @@ public class BitmapExplosion_0 : MonoBehaviour
 
 	public void Start()
 	{
-		thisRenderer = renderer;
+		thisRenderer = GetComponent<Renderer>();
 		thisRenderer.material.SetTextureScale("_MainTex", size);
 		originalScale = gameObject.transform.localScale;
 		hideExplosion();

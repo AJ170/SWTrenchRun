@@ -520,7 +520,7 @@ public class StateManager : MonoBehaviour
 		{
 			if (current == TrenchContainerSettings.TRENCH_ARCADE_SUBLEVEL_END)
 			{
-				TrenchRunArcadeGameManager.getInstance().StartCoroutine_Auto(TrenchRunArcadeGameManager.getInstance().levelComplete());
+				TrenchRunArcadeGameManager.getInstance().StartCoroutine(TrenchRunArcadeGameManager.getInstance().levelComplete());
 				createArcadeCourseList(GameLevels.currentLevel);
 			}
 		}
@@ -531,7 +531,7 @@ public class StateManager : MonoBehaviour
 		else if (previous == TrenchContainerSettings.LITE_VERSION_END)
 		{
 			UnityEngine.Debug.Log("====================GAME OVER FOR LITE VERSION");
-			GameEngine.getInstance().StartCoroutine_Auto(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
+			GameEngine.getInstance().StartCoroutine(GameEngine.getInstance().handleMissionGameOver(didHitExhaustPort: false));
 		}
 		setCurrentState(current);
 		notifyLevelChangeListeners(previous);

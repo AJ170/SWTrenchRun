@@ -146,7 +146,7 @@ public class GameOverScreens : MonoBehaviour
 
 	public void Start()
 	{
-		StartCoroutine_Auto(checkLoad());
+		StartCoroutine(checkLoad());
 	}
 
 	public IEnumerator checkLoad()
@@ -173,7 +173,7 @@ public class GameOverScreens : MonoBehaviour
 		{
 			currentBG = successBG;
 		}
-		StartCoroutine_Auto(show());
+		StartCoroutine(show());
 	}
 
 	public void OnGUI()
@@ -205,7 +205,7 @@ public class GameOverScreens : MonoBehaviour
 		GUI.DrawTexture(new Rect(0f, 0f, sw, sh), currentBG);
 		if (isMouseDown && mainMenuRect.Contains(new Vector2(mx, my)) && !doReplay)
 		{
-			StartCoroutine_Auto(hide());
+			StartCoroutine(hide());
 		}
 		if (isMouseDown && replayRect.Contains(new Vector2(mx, my)) && !doReplay)
 		{
@@ -219,7 +219,7 @@ public class GameOverScreens : MonoBehaviour
 				SettingsDelegate.difficulty = PlayerPrefs.GetInt("difficulty");
 				SettingsDelegate.gameLevel = PlayerPrefs.GetInt("startingLevel");
 			}
-			StartCoroutine_Auto(hide());
+			StartCoroutine(hide());
 		}
 		string a2 = currentView;
 		if (a2 == VIEW_ARCADE_SCORE)
@@ -229,7 +229,7 @@ public class GameOverScreens : MonoBehaviour
 			if (isMouseDown && submitArcadeRect.Contains(new Vector2(mx, my)))
 			{
 				MainMenu.PANEL_ON_START = MainMenu.PANEL_LEADERBOARD;
-				StartCoroutine_Auto(hide());
+				StartCoroutine(hide());
 			}
 		}
 		else if (a2 == VIEW_MISSION_SCORE)
@@ -239,7 +239,7 @@ public class GameOverScreens : MonoBehaviour
 			{
 				Leaderboard.currentView = Leaderboard.VIEW_ENTER_NAME;
 				MainMenu.PANEL_ON_START = MainMenu.PANEL_LEADERBOARD;
-				StartCoroutine_Auto(hide());
+				StartCoroutine(hide());
 			}
 		}
 		else if (!(a2 == VIEW_FAILURE))

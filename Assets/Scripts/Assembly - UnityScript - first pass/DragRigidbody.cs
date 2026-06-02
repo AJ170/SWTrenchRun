@@ -94,9 +94,9 @@ public class DragRigidbody : MonoBehaviour
 
 	public Camera FindCamera()
 	{
-		if ((bool)camera)
+		if ((bool)GetComponent<Camera>())
 		{
-			return camera;
+			return GetComponent<Camera>();
 		}
 		return Camera.main;
 		IL_001c:

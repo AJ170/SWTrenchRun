@@ -31,10 +31,10 @@ public class SndManager : MonoBehaviour
 
 	public void PlaySFX(int Index)
 	{
-		if (!ptrSFX.audio.isPlaying && pSFX[Index] != null)
+		if (!ptrSFX.GetComponent<AudioSource>().isPlaying && pSFX[Index] != null)
 		{
-			ptrSFX.audio.clip = pSFX[Index];
-			ptrSFX.audio.Play();
+			ptrSFX.GetComponent<AudioSource>().clip = pSFX[Index];
+			ptrSFX.GetComponent<AudioSource>().Play();
 		}
 	}
 
@@ -42,9 +42,9 @@ public class SndManager : MonoBehaviour
 	{
 		if (pMusic[Index] != null)
 		{
-			ptrBackground.audio.Stop();
-			ptrBackground.audio.clip = pMusic[Index];
-			ptrBackground.audio.Play();
+			ptrBackground.GetComponent<AudioSource>().Stop();
+			ptrBackground.GetComponent<AudioSource>().clip = pMusic[Index];
+			ptrBackground.GetComponent<AudioSource>().Play();
 		}
 	}
 
@@ -55,7 +55,7 @@ public class SndManager : MonoBehaviour
 
 	public void SetMusicVolume(float Vol)
 	{
-		ptrBackground.audio.volume = Vol;
+		ptrBackground.GetComponent<AudioSource>().volume = Vol;
 	}
 
 	private void Awake()
@@ -74,19 +74,19 @@ public class SndManager : MonoBehaviour
 		switch (pFadeDir)
 		{
 		case Fade.In:
-			ptrBackground.audio.volume = ptrBackground.audio.volume + pFadeSpeed;
-			if (ptrBackground.audio.volume > 1f)
+			ptrBackground.GetComponent<AudioSource>().volume = ptrBackground.GetComponent<AudioSource>().volume + pFadeSpeed;
+			if (ptrBackground.GetComponent<AudioSource>().volume > 1f)
 			{
 				pFadeDir = Fade.None;
-				ptrBackground.audio.volume = 1f;
+				ptrBackground.GetComponent<AudioSource>().volume = 1f;
 			}
 			break;
 		case Fade.Out:
-			ptrBackground.audio.volume = ptrBackground.audio.volume - pFadeSpeed;
-			if (ptrBackground.audio.volume < 0f)
+			ptrBackground.GetComponent<AudioSource>().volume = ptrBackground.GetComponent<AudioSource>().volume - pFadeSpeed;
+			if (ptrBackground.GetComponent<AudioSource>().volume < 0f)
 			{
 				pFadeDir = Fade.None;
-				ptrBackground.audio.volume = 0f;
+				ptrBackground.GetComponent<AudioSource>().volume = 0f;
 			}
 			break;
 		}

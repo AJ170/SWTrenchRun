@@ -569,20 +569,20 @@ public class SoundEngine : MonoBehaviour
 		{
 			if (!isMusicMuted)
 			{
-				if (exhaustPortMusic != null && exhaustPortMusic.gameObject.audio.isPlaying)
+				if (exhaustPortMusic != null && exhaustPortMusic.gameObject.GetComponent<AudioSource>().isPlaying)
 				{
-					exhaustPortMusic.gameObject.audio.Pause();
+					exhaustPortMusic.gameObject.GetComponent<AudioSource>().Pause();
 					exhaustPortMusic.isPaused = true;
 				}
-				else if (currentMusic.gameObject.audio.isPlaying)
+				else if (currentMusic.gameObject.GetComponent<AudioSource>().isPlaying)
 				{
-					currentMusic.gameObject.audio.Pause();
+					currentMusic.gameObject.GetComponent<AudioSource>().Pause();
 					currentMusic.isPaused = true;
 				}
 			}
-			if (obiWanVO != null && obiWanVO.gameObject.audio.isPlaying)
+			if (obiWanVO != null && obiWanVO.gameObject.GetComponent<AudioSource>().isPlaying)
 			{
-				obiWanVO.gameObject.audio.Pause();
+				obiWanVO.gameObject.GetComponent<AudioSource>().Pause();
 				obiWanVO.isPaused = true;
 			}
 			if (!isMuted)
@@ -603,18 +603,18 @@ public class SoundEngine : MonoBehaviour
 		{
 			if (exhaustPortMusic != null && exhaustPortMusic.isPaused)
 			{
-				exhaustPortMusic.gameObject.audio.Play();
+				exhaustPortMusic.gameObject.GetComponent<AudioSource>().Play();
 				exhaustPortMusic.isPaused = false;
 			}
 			else
 			{
-				currentMusic.gameObject.audio.Play();
+				currentMusic.gameObject.GetComponent<AudioSource>().Play();
 				currentMusic.isPaused = false;
 			}
 		}
 		if (obiWanVO != null && obiWanVO.isPaused)
 		{
-			obiWanVO.gameObject.audio.Play();
+			obiWanVO.gameObject.GetComponent<AudioSource>().Play();
 			obiWanVO.isPaused = false;
 		}
 		if (!isMuted)
@@ -659,12 +659,12 @@ public class SoundEngine : MonoBehaviour
 			if (GameLevels.currentLevel > GameLevels.DOG_FIGHT && GameLevels.currentLevel <= GameLevels.EXHAUST_PORT)
 			{
 				empty2 = "ExhaustPort_bandStrikesONLY";
-				StartCoroutine_Auto(loadExhaustPortMusic(empty2));
-				StartCoroutine_Auto(loadObiWanVO());
+				StartCoroutine(loadExhaustPortMusic(empty2));
+				StartCoroutine(loadObiWanVO());
 			}
 		}
 		UnityEngine.Debug.Log("\t\t\tSOUND ENGINE - PLAY ONE SONG: " + empty);
-		StartCoroutine_Auto(playOneSong(empty));
+		StartCoroutine(playOneSong(empty));
 	}
 
 	public IEnumerator playOneSong(string path)
@@ -689,16 +689,16 @@ public class SoundEngine : MonoBehaviour
 			UnityEngine.Debug.Log("---------------------- PLAY EXHAUST PORT MUSIC");
 			if (!isMusicMuted && currentMusic != null)
 			{
-				StartCoroutine_Auto(fadeOut(currentMusic));
+				StartCoroutine(fadeOut(currentMusic));
 			}
 			if (exhaustPortMusic != null && !isMusicMuted)
 			{
-				exhaustPortMusic.gameObject.audio.Play();
+				exhaustPortMusic.gameObject.GetComponent<AudioSource>().Play();
 				exhaustPortMusic.isPaused = false;
 			}
 			if (obiWanVO != null)
 			{
-				obiWanVO.gameObject.audio.Play();
+				obiWanVO.gameObject.GetComponent<AudioSource>().Play();
 				obiWanVO.isPaused = false;
 			}
 		}
@@ -735,20 +735,20 @@ public class SoundEngine : MonoBehaviour
 		UnityEngine.Debug.Log("\t\t\tPLAY MUSIC: " + music.path + ", currentTrack: " + currentTrack);
 		if (music.doFadeIn)
 		{
-			StartCoroutine_Auto(fadeIn(music));
+			StartCoroutine(fadeIn(music));
 		}
 		else
 		{
-			currentMusic.gameObject.audio.volume = maxMusicVolume;
-			currentMusic.gameObject.audio.Play();
+			currentMusic.gameObject.GetComponent<AudioSource>().volume = maxMusicVolume;
+			currentMusic.gameObject.GetComponent<AudioSource>().Play();
 		}
 		if (music.doFadeOut)
 		{
-			StartCoroutine_Auto(handleFadeOut(music));
+			StartCoroutine(handleFadeOut(music));
 		}
 		else
 		{
-			StartCoroutine_Auto(handleEnd(music));
+			StartCoroutine(handleEnd(music));
 		}
 	}
 
@@ -802,15 +802,15 @@ public class SoundEngine : MonoBehaviour
 		UnityEngine.Debug.Log("-------------FADE MUSIC OUT");
 		if (!isMuted)
 		{
-			StartCoroutine_Auto(fadeOutEngines());
+			StartCoroutine(fadeOutEngines());
 			bool flag = false;
-			if (currentMusic != null && currentMusic.gameObject.audio.isPlaying)
+			if (currentMusic != null && currentMusic.gameObject.GetComponent<AudioSource>().isPlaying)
 			{
-				StartCoroutine_Auto(fadeOut(currentMusic));
+				StartCoroutine(fadeOut(currentMusic));
 			}
-			else if (exhaustPortMusic != null && exhaustPortMusic.gameObject.audio.isPlaying)
+			else if (exhaustPortMusic != null && exhaustPortMusic.gameObject.GetComponent<AudioSource>().isPlaying)
 			{
-				StartCoroutine_Auto(fadeOut(exhaustPortMusic));
+				StartCoroutine(fadeOut(exhaustPortMusic));
 			}
 		}
 	}
@@ -890,7 +890,7 @@ public class SoundEngine : MonoBehaviour
 	{
 		if (!isMuted && (GameLevels.currentLevel != GameLevels.DOG_FIGHT_ARCADE || (ShipModes.shipMode != ShipModes.SHIP_DARTH_TIE && ShipModes.shipMode != ShipModes.SHIP_TIE_FIGHTER)))
 		{
-			StartCoroutine_Auto(playVO("anh_squad_leaders_weve_picked_up_a_new_group"));
+			StartCoroutine(playVO("anh_squad_leaders_weve_picked_up_a_new_group"));
 		}
 	}
 
@@ -898,7 +898,7 @@ public class SoundEngine : MonoBehaviour
 	{
 		if (!(LaserManager.MODE != LaserManager.MODE_XWING_LASERS) && !isMuted)
 		{
-			StartCoroutine_Auto(playVO(voPath + "R2D2 Yeow"));
+			StartCoroutine(playVO(voPath + "R2D2 Yeow"));
 		}
 	}
 

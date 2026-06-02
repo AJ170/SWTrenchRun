@@ -65,19 +65,19 @@ public class DetonatorForce : DetonatorComponent
 			for (int i = 0; i < num; i++)
 			{
 				Collider collider = colliders[i];
-				if (!collider || !collider.rigidbody)
+				if (!collider || !collider.GetComponent<Rigidbody>())
 				{
 					continue;
 				}
-				collider.rigidbody.AddExplosionForce(power * size, _explosionPosition, radius * size, 3f * size);
+				collider.GetComponent<Rigidbody>().AddExplosionForce(power * size, _explosionPosition, radius * size, 3f * size);
 				if ((bool)fireObject)
 				{
 					_tempFireObject = (Object.Instantiate(fireObject, base.transform.position, base.transform.rotation) as GameObject);
 					_tempFireObject.transform.parent = collider.transform;
 					Vector3 vector2 = _tempFireObject.transform.localPosition = new Vector3(0f, 0f, 0f);
-					if ((bool)_tempFireObject.particleEmitter)
+					if ((bool)_tempFireObject.GetComponent<ParticleEmitter>())
 					{
-						_tempFireObject.particleEmitter.emit = true;
+						_tempFireObject.GetComponent<ParticleEmitter>().emit = true;
 						UnityEngine.Object.Destroy(_tempFireObject, fireObjectLife);
 					}
 				}

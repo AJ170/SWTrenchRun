@@ -218,19 +218,19 @@ public class TrenchManager_original : MonoBehaviour
 		bottomCollision.transform.parent = trenchContainer_0.transform;
 		leftSideContainer.name = "leftCombinedChildren";
 		rightSideContainer.name = "rightCombinedChildren";
-		leftSideContainer.AddComponent("CombineChildren");
-		rightSideContainer.AddComponent("CombineChildren");
-		BoxCollider boxCollider = (BoxCollider)leftCollision.AddComponent("BoxCollider");
+		leftSideContainer.AddComponent<CombineChildren>();
+		rightSideContainer.AddComponent<CombineChildren>();
+		BoxCollider boxCollider = (BoxCollider)leftCollision.AddComponent<BoxCollider>();
 		boxCollider.center = new Vector3(-10f, 3f, 110f);
 		boxCollider.size = new Vector3(1f, 30f, 220f);
 		boxCollider.material.dynamicFriction = 0.2f;
 		boxCollider.material.staticFriction = 0.3f;
-		boxCollider = (BoxCollider)rightCollision.AddComponent("BoxCollider");
+		boxCollider = (BoxCollider)rightCollision.AddComponent<BoxCollider>();
 		boxCollider.center = new Vector3(10f, 3f, 110f);
 		boxCollider.size = new Vector3(1f, 30f, 220f);
 		boxCollider.material.dynamicFriction = 0.2f;
 		boxCollider.material.staticFriction = 0.3f;
-		boxCollider = (BoxCollider)bottomCollision.AddComponent("BoxCollider");
+		boxCollider = (BoxCollider)bottomCollision.AddComponent<BoxCollider>();
 		boxCollider.center = new Vector3(0f, -11f, 110f);
 		boxCollider.size = new Vector3(20f, 1f, 220f);
 		boxCollider.material.dynamicFriction = 0.2f;
@@ -283,7 +283,7 @@ public class TrenchManager_original : MonoBehaviour
 			Vector3 vector2 = gameObject.transform.position = position4;
 			if (createNewObstacle && obstaclesInactiveCache.length > 0)
 			{
-				StartCoroutine_Auto(createObstacle(panel));
+				StartCoroutine(createObstacle(panel));
 			}
 			TrenchSectionMoveEvent trenchSectionMoveEvent = new TrenchSectionMoveEvent();
 			trenchSectionMoveEvent.trench = gameObject;

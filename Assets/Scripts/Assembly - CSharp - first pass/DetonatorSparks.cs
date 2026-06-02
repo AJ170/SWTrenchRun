@@ -8,7 +8,7 @@ public class DetonatorSparks : DetonatorComponent
 
 	private float _baseDuration = 4f;
 
-	private Vector3 _baseVelocity = _baseVelocity;
+	private Vector3 _baseVelocity = Vector3.zero;
 
 	private Color _baseColor = Color.white;
 
@@ -43,7 +43,7 @@ public class DetonatorSparks : DetonatorComponent
 	public void BuildSparks()
 	{
 		_sparks = new GameObject("Sparks");
-		_sparksEmitter = (DetonatorBurstEmitter)_sparks.AddComponent("DetonatorBurstEmitter");
+		_sparksEmitter = (DetonatorBurstEmitter)_sparks.AddComponent<DetonatorBurstEmitter>();
 		_sparks.transform.parent = base.transform;
 		_sparks.transform.localPosition = localPosition;
 		_sparksEmitter.material = sparksMaterial;

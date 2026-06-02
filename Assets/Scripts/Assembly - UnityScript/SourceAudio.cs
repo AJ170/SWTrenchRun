@@ -29,7 +29,7 @@ public class SourceAudio
 		isPaused = false;
 		this.path = path;
 		gameObject = new GameObject();
-		gameObject.AddComponent("AudioSource");
+		gameObject.AddComponent<AudioSource>();
 		isIntro = audioIsIntro;
 		this.loopWhenPlayed = loopWhenPlayed;
 		this.doFadeIn = doFadeIn;

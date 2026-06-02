@@ -20,7 +20,7 @@ public class ConstrainMotion : MonoBehaviour
 
 	public void FixedUpdate()
 	{
-		Vector3 a = transform.InverseTransformDirection(rigidbody.velocity);
+		Vector3 a = transform.InverseTransformDirection(GetComponent<Rigidbody>().velocity);
 		if (!xMotion)
 		{
 			a.x = 0f;
@@ -33,7 +33,7 @@ public class ConstrainMotion : MonoBehaviour
 		{
 			a.z = 0f;
 		}
-		rigidbody.AddRelativeForce(-a, ForceMode.VelocityChange);
+		GetComponent<Rigidbody>().AddRelativeForce(-a, ForceMode.VelocityChange);
 	}
 
 	public void Main()

@@ -8,7 +8,7 @@ public class DetonatorGlow : DetonatorComponent
 
 	private float _baseDuration = 3f;
 
-	private Vector3 _baseVelocity = _baseVelocity;
+	private Vector3 _baseVelocity = Vector3.zero;
 
 	private Color _baseColor = Color.black;
 
@@ -39,7 +39,7 @@ public class DetonatorGlow : DetonatorComponent
 	public void BuildGlow()
 	{
 		_glow = new GameObject("Glow");
-		_glowEmitter = (DetonatorBurstEmitter)_glow.AddComponent("DetonatorBurstEmitter");
+		_glowEmitter = (DetonatorBurstEmitter)_glow.AddComponent<DetonatorBurstEmitter>();
 		_glow.transform.parent = base.transform;
 		_glow.transform.localPosition = localPosition;
 		_glowEmitter.material = glowMaterial;

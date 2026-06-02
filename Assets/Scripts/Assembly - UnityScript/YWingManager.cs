@@ -150,7 +150,7 @@ public class YWingManager : MonoBehaviour
 			YWing yWing2 = (YWing)RuntimeServices.Coerce(enumerator2.Current, typeof(YWing));
 			yWing2.hitCount = 0;
 			UnityRuntimeServices.Update(enumerator2, yWing2);
-			yWing2.renderer.enabled = true;
+			yWing2.GetComponent<Renderer>().enabled = true;
 			UnityRuntimeServices.Update(enumerator2, yWing2);
 		}
 	}
@@ -162,7 +162,7 @@ public class YWingManager : MonoBehaviour
 		while (enumerator.MoveNext())
 		{
 			YWing yWing = (YWing)RuntimeServices.Coerce(enumerator.Current, typeof(YWing));
-			yWing.renderer.enabled = false;
+			yWing.GetComponent<Renderer>().enabled = false;
 			UnityRuntimeServices.Update(enumerator, yWing);
 		}
 	}
